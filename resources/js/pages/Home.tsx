@@ -17,7 +17,7 @@ export default function Home() {
             </Section>
             <Section
                 width="full"
-                y="py-16 xl:py-0 md:py-home-section xl:pt-[calc(98.125vw_-_1070px)] xl:pb-home-map-bottom"
+                y="py-16 md:py-home-section xl:pt-[23.82vw] xl:pb-[18.82vw]"
                 className="relative z-20 flex flex-col items-center gap-25 md:gap-20 xl:gap-14"
             >
                 <NepalMap />
@@ -28,7 +28,7 @@ export default function Home() {
             </Section>
             <Section
                 width="full"
-                y="xl:mt-home-divider-top"
+                y="xl:mt-[10.35vw]"
                 className="relative z-10 hidden md:block"
             >
                 <img

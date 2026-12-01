@@ -17,7 +17,7 @@ const QuizModal = lazy(() => import('../quiz/QuizModal'));
 export default function Hero() {
     const [quizOpen, openQuiz, closeQuiz] = useModalState();
     return (
-        <div className="group sm:bg-navy xl:min-h-home-hero-h relative flex w-full flex-col justify-between overflow-x-clip overflow-y-visible bg-white">
+        <div className="group sm:bg-navy xl:min-h-[74.306vw] relative flex w-full flex-col justify-between overflow-x-clip overflow-y-visible bg-white">
             {/* Hero Background */}
             <div className="absolute inset-0 z-0 overflow-hidden">
                 <CoverImage
@@ -25,7 +25,7 @@ export default function Hero() {
                     alt=""
                     eager
                     className="xl:-mt-dest-badge xl:h-auto xl:w-full xl:object-cover"
-                    wrapperClassName="transition-transform duration-500 ease-out motion-safe:group-hover:scale-125"
+                    wrapperClassName="transition-transform duration-500 ease-out group-hover:scale-125"
                 />
             </div>
 
@@ -41,7 +41,7 @@ export default function Hero() {
                 width={1440}
                 height={738}
                 fetchPriority="high"
-                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom xl:top-[46.875vw] xl:-translate-y-47.5"
+                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom xl:top-[46.875vw] xl:-translate-y-[13.19vw]"
             />
 
             {/* Header */}
@@ -50,7 +50,7 @@ export default function Hero() {
             </div>
 
             {/* Hero Content */}
-            <div className="px-page-gutter xl:max-w-container xl:pt-home-hero-pt relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:pt-20 lg:pb-96 xl:justify-start xl:pb-0">
+            <div className="px-page-gutter xl:max-w-container xl:pt-[4.1vw] relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:pt-20 lg:pb-96 xl:justify-start xl:pb-0">
                 <div
                     className={cn(
                         homeFrame,
