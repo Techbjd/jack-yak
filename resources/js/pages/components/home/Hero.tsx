@@ -40,7 +40,7 @@ export default function Hero() {
                 width={1440}
                 height={738}
                 fetchPriority="high"
-                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom"
+                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full object-contain object-bottom -translate-y-[calc(50%+4vw)]"
             />
 
             {/* Header */}
@@ -49,7 +49,7 @@ export default function Hero() {
             </div>
 
             {/* Hero Content */}
-            <div className="px-page-gutter relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:pt-20 lg:pb-96">
+            <div className="px-page-gutter relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:pt-20 lg:pb-[calc(29.625vw_+_75px)]">
                 <div
                     className={cn(
                         homeFrame,
