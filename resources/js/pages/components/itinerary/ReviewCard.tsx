@@ -15,7 +15,7 @@ function ReviewArticle({ review }: { review: TrekReview }) {
             aria-label={`Review by ${review.name}`}
             className={cn(
                 itinCard,
-                'md:border-card-line flex w-full flex-col gap-1.5 p-4 md:gap-2 md:p-6',
+                'md:border-card-line flex w-full shrink-0 flex-col gap-1.5 p-4 md:w-3/4 md:gap-2 md:p-6',
             )}
         >
             <div className="flex w-full items-center gap-2.5 md:gap-4">
@@ -118,7 +118,7 @@ export default function ReviewCard() {
                 id="reviews-heading"
                 titleClassName={cn(itinH2, 'md:text-review-ink')}
             />
-            <div className="grid w-full grid-cols-1 gap-4 md:gap-6 xl:grid-cols-2 xl:gap-x-[8%]">
+            <div className="no-scrollbar flex w-full gap-4 overflow-x-auto overscroll-x-contain md:gap-6 md:pb-2">
                 {trekReviews.map((review) => (
                     <ReviewArticle
                         key={`${review.name}-${review.country}`}

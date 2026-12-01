@@ -23,6 +23,7 @@ import {
     type TickProps,
 } from './charts';
 import SectionHeading from '@/components/ui/SectionHeading';
+import useElementSize from '@/hooks/useElementSize';
 
 type Tab = 'daily' | 'monthly';
 type Unit = 'c' | 'f';
@@ -90,6 +91,7 @@ export default function WeatherCard() {
     const [unit, setUnit] = useState<Unit>('c');
     const [monthIndex, setMonthIndex] = useState(0);
     const { unit: altUnit, setUnit: setAltUnit } = useAltitudeUnit();
+    const chartSize = useElementSize<HTMLDivElement>();
 
     const count = trekWeather.months.length;
     const prev = (): void => setMonthIndex((i) => (i - 1 + count) % count);
@@ -199,8 +201,14 @@ export default function WeatherCard() {
                     </span>
                 </div>
 
-                <div className="md:h-graph-h h-weather-chart relative hidden w-full md:block">
-                    <ResponsiveContainer width="100%" height="100%">
+                <div
+                    ref={chartSize.ref}
+                    className="md:h-graph-h h-weather-chart relative hidden w-full md:block"
+                >
+                    <ResponsiveContainer
+                        width={chartSize.size.width}
+                        height={chartSize.size.height}
+                    >
                         <LineChart
                             data={rows}
                             margin={{

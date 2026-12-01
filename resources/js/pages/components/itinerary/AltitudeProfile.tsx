@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { itinCard } from '@/config/theme';
@@ -8,6 +7,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import useDesktop from './useDesktop';
 import UnitToggle from './UnitToggle';
 import { useAltitudeUnit } from './useAltitudeUnit';
+import useElementSize from '@/hooks/useElementSize';
 
 interface AltitudeProfileProps {
     title: string;
@@ -19,7 +19,8 @@ export default function AltitudeProfile({
     stops,
 }: AltitudeProfileProps) {
     const { unit, setUnit } = useAltitudeUnit();
-    const chartRef = useRef<HTMLDivElement>(null);
+    const chartSize = useElementSize<HTMLDivElement>();
+    const chartRef = chartSize.ref;
     const isDesktop = useDesktop();
 
     const downloadSvg = (): void => {
@@ -80,7 +81,9 @@ export default function AltitudeProfile({
                         unit={unit}
                         stops={stops}
                         height={isDesktop ? 400 : 240}
-                        plotWidth={isDesktop ? 1080 : 342}
+                        plotWidth={
+                            chartSize.size.width || (isDesktop ? 1080 : 342)
+                        }
                     />
                 </div>
             </div>

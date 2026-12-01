@@ -40,7 +40,7 @@ export default function Hero() {
                 width={1440}
                 height={738}
                 fetchPriority="high"
-                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full object-contain object-bottom -translate-y-[calc(50%+4vw)]"
+                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-[calc(50%+4vw)] object-contain object-bottom"
             />
 
             {/* Header */}
