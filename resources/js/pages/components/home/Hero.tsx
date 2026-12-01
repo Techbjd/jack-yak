@@ -17,14 +17,13 @@ const QuizModal = lazy(() => import('../quiz/QuizModal'));
 export default function Hero() {
     const [quizOpen, openQuiz, closeQuiz] = useModalState();
     return (
-        <div className="group sm:bg-navy lg:min-h-[74.306vw] relative flex w-full flex-col justify-between overflow-x-clip overflow-y-visible bg-white">
+        <div className="group sm:bg-navy relative flex w-full flex-col justify-between overflow-x-clip overflow-y-visible bg-white">
             {/* Hero Background */}
             <div className="absolute inset-0 z-0 overflow-hidden">
                 <CoverImage
                     src={IMAGES.home.heroBg}
                     alt=""
                     eager
-                    className="lg:-mt-dest-badge lg:h-auto lg:w-full lg:object-cover"
                     wrapperClassName="transition-transform duration-500 ease-out group-hover:scale-125"
                 />
             </div>
@@ -41,7 +40,7 @@ export default function Hero() {
                 width={1440}
                 height={738}
                 fetchPriority="high"
-                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom lg:top-[46.875vw] lg:-translate-y-[13.19vw]"
+                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom"
             />
 
             {/* Header */}
@@ -50,11 +49,11 @@ export default function Hero() {
             </div>
 
             {/* Hero Content */}
-            <div className="px-page-gutter lg:max-w-container lg:pt-[4.1vw] relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:justify-start lg:pb-0">
+            <div className="px-page-gutter relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:pt-20 lg:pb-96">
                 <div
                     className={cn(
                         homeFrame,
-                        'grid grid-cols-1 items-center gap-4 text-center sm:items-start sm:gap-6 sm:text-left md:gap-8 lg:gap-0',
+                        'grid grid-cols-1 items-center gap-4 text-center sm:items-start sm:gap-6 sm:text-left md:gap-8',
                     )}
                 >
                     {/* Heading */}
@@ -64,14 +63,13 @@ export default function Hero() {
                             'md:text-3xl-4xl lg:text-hero text-xl-2xl font-extrabold sm:text-6xl',
                             'lg:leading-hero leading-tight',
                             'tracking-tight sm:text-white',
-                            'lg:max-w-197.25',
                         )}
                     >
                         {homeHero.title}
                     </h1>
 
                     {/* Divider */}
-                    <div className="my-1 hidden h-0 w-8 border-t-4 border-white sm:block sm:border-t-5 lg:my-3" />
+                    <div className="my-1 hidden h-0 w-8 border-t-4 border-white sm:block sm:border-t-5" />
 
                     {/* Description */}
                     <p
@@ -80,7 +78,6 @@ export default function Hero() {
                             'max-w-content-md hidden sm:block',
                             'lg:text-xl-2xl text-lg font-bold md:text-xl',
                             'leading-snug text-white md:leading-relaxed',
-                            'lg:leading-body-lg lg:max-w-134.5',
                         )}
                     >
                         {homeHero.body}
@@ -97,7 +94,6 @@ export default function Hero() {
                             fontPrimary,
                             'sm:text-md-lg text-xs-sm leading-normal text-white',
                             'shadow-md transition-opacity hover:opacity-95',
-                            'lg:mt-2.5 lg:w-52.25 lg:justify-between lg:px-3',
                         )}
                         icon={
                             <span className={ctaIconCircle}>
