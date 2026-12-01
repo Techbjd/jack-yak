@@ -3,9 +3,9 @@ import { router } from '@inertiajs/react';
 import AppLayout from '@/layouts/AppLayout';
 import { viewAllDestinations, viewAllPageSize } from '@/config/destination';
 import { pageSeo } from '@/config/seo';
-import { sectionInner } from '@/config/theme';
+import { viewAllFrame } from '@/config/theme';
+import Section from '@/components/ui/Section';
 import { viewAll } from '@/routes';
-import { cn } from '@/lib/utils';
 import Header from '@/components/ui/Header';
 import ViewAllHeader from './components/view-all/ViewAllHeader';
 import DestinationGrid from './components/view-all/DestinationGrid';
@@ -23,13 +23,30 @@ function readPageFromUrl(totalPages: number): number {
     return Math.min(totalPages, Math.max(1, parsed));
 }
 
+/** `bagmati` → `bagmati`, `Sudur Pashchim` → `sudur-pashchim`. */
+function normalizeProvince(value: string): string {
+    return value.trim().toLowerCase().replace(/\s+/g, '-');
+}
+
 export default function ViewAll() {
+    const provinceFilter =
+        typeof window === 'undefined'
+            ? ''
+            : (new URLSearchParams(window.location.search).get('province') ??
+              '');
+    const filteredDestinations = provinceFilter
+        ? viewAllDestinations.filter((destination) =>
+              normalizeProvince(destination.province).startsWith(
+                  normalizeProvince(provinceFilter),
+              ),
+          )
+        : viewAllDestinations;
     const totalPages = Math.max(
         1,
-        Math.ceil(viewAllDestinations.length / viewAllPageSize),
+        Math.ceil(filteredDestinations.length / viewAllPageSize),
     );
     const [page, setPage] = useState(() => readPageFromUrl(totalPages));
-    const visibleDestinations = viewAllDestinations.slice(
+    const visibleDestinations = filteredDestinations.slice(
         (page - 1) * viewAllPageSize,
         page * viewAllPageSize,
     );
@@ -71,23 +88,42 @@ export default function ViewAll() {
             header={<Header tone="onLight" />}
             background="canvas"
         >
-            <div className={cn(sectionInner, 'pt-6')}>
-                <ViewAllHeader />
+            <Section width="contained" className="bg-canvas">
+                <Section
+                    width="full"
+                    className={viewAllFrame}
+                    y="pt-6 pb-8 md:pt-viewall-top md:pb-viewall-bottom"
+                >
+                    <ViewAllHeader />
 
-                <div id="view-all-grid" className="scroll-mt-6 pt-6">
-                    <DestinationGrid destinations={visibleDestinations} />
-                </div>
-                <p aria-live="polite" className="sr-only">
-                    {`Page ${page} of ${totalPages}`}
-                </p>
-                <div className="pt-10 pb-12">
-                    <Pagination
-                        page={page}
-                        totalPages={totalPages}
-                        onPageChange={handlePageChange}
-                    />
-                </div>
-            </div>
+                    <Section
+                        id="view-all-grid"
+                        width="full"
+                        y="pt-4 md:pt-viewall-grid-top"
+                        className="scroll-mt-6"
+                    >
+                        {visibleDestinations.length > 0 ? (
+                            <DestinationGrid
+                                destinations={visibleDestinations}
+                            />
+                        ) : (
+                            <p className="text-steel py-16 text-center">
+                                No destinations found in this province yet.
+                            </p>
+                        )}
+                    </Section>
+                    <p aria-live="polite" className="sr-only">
+                        {`Page ${page} of ${totalPages}`}
+                    </p>
+                    <Section width="full" y="pt-10 md:pt-viewall-pagination">
+                        <Pagination
+                            page={page}
+                            totalPages={totalPages}
+                            onPageChange={handlePageChange}
+                        />
+                    </Section>
+                </Section>
+            </Section>
         </AppLayout>
     );
 }

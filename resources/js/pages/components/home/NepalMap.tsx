@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { router } from '@inertiajs/react';
 import { fontPrimary, sectionInner, sectionPadding } from '@/config/theme';
 import { viewAll } from '@/routes';
 import { IMAGES } from '@/config/images';
 import { cn } from '@/lib/utils';
-import { useColors } from '@/config/colors';
 import {
     NEPAL_MAP_VIEWBOX,
     NEPAL_PROVINCES,
@@ -130,49 +129,28 @@ const MAP_LEADERS: MapLeader[] = [
     },
 ];
 
+// Leader-line paints read straight from the app.css design tokens.
+const leaderNavy = 'var(--color-navy-light)';
+const leaderGray = 'var(--color-map-leader)';
+const leaderActive = 'var(--color-teal)';
+
 const NepalMap = () => {
-    const colors = useColors();
-    const leaderNavy = colors.navy_light;
-    const leaderGray = colors.map_leader;
-    const leaderActive = colors.teal;
     const [hovered, setHovered] = useState<string | null>(null);
     const [focused, setFocused] = useState<string | null>(null);
-    const [selected, setSelected] = useState<string | null>(null);
-    const navigateTimer = useRef<number | null>(null);
 
-    useEffect(() => {
-        return () => {
-            if (navigateTimer.current !== null) {
-                window.clearTimeout(navigateTimer.current);
-            }
-        };
-    }, []);
+    const activeSlug = hovered ?? focused;
+    const activeProvince = NEPAL_PROVINCES.find(
+        (province) => province.slug === activeSlug,
+    );
 
     const isActive = (slug: string): boolean => {
-        return hovered === slug || focused === slug || selected === slug;
+        return hovered === slug || focused === slug;
     };
 
-    const goToViewAll = (province: NepalProvince) => {
-        setSelected(province.slug);
-        if (navigateTimer.current !== null) {
-            window.clearTimeout(navigateTimer.current);
-        }
-        // Brief delay so the navy fill is visible before navigating.
-        navigateTimer.current = window.setTimeout(() => {
-            router.visit(viewAll.url({ query: { province: province.slug } }));
-        }, 240);
+    /** Navigates immediately; Inertia's progress bar gives the feedback. */
+    const goToViewAll = (province: NepalProvince): void => {
+        router.visit(viewAll.url({ query: { province: province.slug } }));
     };
-
-    const goToViewAllBySlug = (slug: string) => {
-        const province = NEPAL_PROVINCES.find((p) => p.slug === slug);
-        if (province) {
-            goToViewAll(province);
-        }
-    };
-
-    const selectedName = NEPAL_PROVINCES.find(
-        (province) => province.slug === selected,
-    )?.name;
 
     return (
         <section
@@ -196,7 +174,9 @@ const NepalMap = () => {
                     <div className="relative w-full">
                         <img
                             src={IMAGES.home.provincesMap}
-                            alt="Nepal Map vectorized"
+                            alt=""
+                            width={985}
+                            height={566}
                             className="block h-auto w-full object-contain"
                         />
 
@@ -212,8 +192,10 @@ const NepalMap = () => {
                                 <path
                                     key={province.slug}
                                     d={province.d}
-                                    fill={province.color}
-                                    stroke={province.color}
+                                    style={{
+                                        fill: province.color,
+                                        stroke: province.color,
+                                    }}
                                     strokeWidth={3}
                                     strokeLinejoin="round"
                                     className={cn(
@@ -226,26 +208,25 @@ const NepalMap = () => {
                             ))}
                         </svg>
 
-                        {NEPAL_PROVINCES.map((province) => (
+                        {/* Overlay PNG rendered only for the active province
+                            so at most one is ever loaded. The SVG fill
+                            underneath is the same hue family and shows
+                            instantly, covering the load gap. */}
+                        {activeProvince && (
                             <img
-                                key={province.slug}
-                                src={province.image}
+                                key={activeProvince.slug}
+                                src={activeProvince.image}
                                 alt=""
                                 aria-hidden="true"
                                 style={{
-                                    left: `${province.pos.left}%`,
-                                    top: `${province.pos.top}%`,
-                                    width: `${province.pos.width}%`,
-                                    height: `${province.pos.height}%`,
+                                    left: `${activeProvince.pos.left}%`,
+                                    top: `${activeProvince.pos.top}%`,
+                                    width: `${activeProvince.pos.width}%`,
+                                    height: `${activeProvince.pos.height}%`,
                                 }}
-                                className={cn(
-                                    'pointer-events-none absolute transition-opacity duration-180',
-                                    isActive(province.slug)
-                                        ? 'opacity-100'
-                                        : 'opacity-0',
-                                )}
+                                className="duration-map pointer-events-none absolute transition-opacity"
                             />
-                        ))}
+                        )}
 
                         <svg
                             viewBox={NEPAL_MAP_VIEWBOX}
@@ -257,7 +238,7 @@ const NepalMap = () => {
                                 return (
                                     <g
                                         key={province.slug}
-                                        role="button"
+                                        role="link"
                                         tabIndex={0}
                                         aria-label={`View destinations in ${province.name}`}
                                         className="cursor-pointer outline-none"
@@ -284,7 +265,12 @@ const NepalMap = () => {
                                         <path
                                             d={province.d}
                                             fill="transparent"
-                                            stroke="none"
+                                            stroke={
+                                                focused === province.slug
+                                                    ? leaderActive
+                                                    : 'none'
+                                            }
+                                            strokeWidth={3}
                                         />
                                     </g>
                                 );
@@ -293,7 +279,7 @@ const NepalMap = () => {
                             {/* Cover baked-in raster labels so the links below are the only text (desktop only) */}
                             <g
                                 pointerEvents="none"
-                                fill={colors.text_white}
+                                style={{ fill: 'var(--color-text-white)' }}
                                 className="hidden sm:block"
                             >
                                 {MAP_LABELS.map((label) => (
@@ -307,10 +293,17 @@ const NepalMap = () => {
                                 ))}
                             </g>
 
-                            {/* Clickable province names, placed like in the picture (desktop only) */}
+                            {/* Province names drawn like in the picture
+                                (desktop only). Visual only — the province
+                                shapes above are the single interactive
+                                layer, so keyboard users get 7 stops, not
+                                14; hovering a shape still lights the
+                                label up through the shared hover state. */}
                             <g
                                 fontSize={LABEL_FONT_SIZE}
                                 fontWeight={600}
+                                aria-hidden="true"
+                                pointerEvents="none"
                                 className={cn('hidden sm:block', fontPrimary)}
                             >
                                 {MAP_LABELS.map((label) => {
@@ -323,41 +316,12 @@ const NepalMap = () => {
                                     return (
                                         <g
                                             key={label.slug}
-                                            role="button"
-                                            tabIndex={0}
-                                            aria-label={`View destinations in ${province.name}`}
-                                            className="cursor-pointer outline-none"
                                             fill={
                                                 isActive(label.slug)
                                                     ? leaderActive
                                                     : leaderNavy
                                             }
-                                            onMouseEnter={() =>
-                                                setHovered(label.slug)
-                                            }
-                                            onMouseLeave={() =>
-                                                setHovered(null)
-                                            }
-                                            onFocus={() =>
-                                                setFocused(label.slug)
-                                            }
-                                            onBlur={() => setFocused(null)}
-                                            onClick={() =>
-                                                goToViewAllBySlug(label.slug)
-                                            }
-                                            onKeyDown={(event) => {
-                                                if (
-                                                    event.key === 'Enter' ||
-                                                    event.key === ' '
-                                                ) {
-                                                    event.preventDefault();
-                                                    goToViewAllBySlug(
-                                                        label.slug,
-                                                    );
-                                                }
-                                            }}
                                         >
-                                            <title>{province.name}</title>
                                             {label.lines.map((line) => (
                                                 <text
                                                     key={line.text}
@@ -415,12 +379,6 @@ const NepalMap = () => {
                         )}
                     >
                         INDIA
-                    </p>
-
-                    <p aria-live="polite" className="sr-only">
-                        {selectedName
-                            ? `Selected ${selectedName} — opening all destinations.`
-                            : ''}
                     </p>
                 </div>
             </div>

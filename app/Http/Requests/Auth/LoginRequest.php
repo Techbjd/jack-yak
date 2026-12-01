@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\Concerns\ValidatesEmail;
+use App\Support\Throttle;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -11,13 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 class LoginRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
+    use ValidatesEmail;
 
     /**
      * Get the validation rules that apply to the request.
@@ -27,7 +23,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'max:255'],
+            'email' => $this->emailRules(),
             'password' => ['required', 'string'],
             'remember' => ['sometimes', 'boolean'],
         ];
@@ -46,9 +42,7 @@ class LoginRequest extends FormRequest
         }
 
         throw ValidationException::withMessages([
-            'email' => 'Too many login attempts. Try again in '
-            .RateLimiter::availableIn($this->throttleKey()).' seconds.',
-
+            'email' => Throttle::message(RateLimiter::availableIn($this->throttleKey()), 'login attempts'),
         ]);
     }
 

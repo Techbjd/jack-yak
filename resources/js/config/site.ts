@@ -96,7 +96,7 @@ export const pageTitles = {
 /** Copy for the shared site header (desktop icons, mobile menu). */
 export const headerCopy = {
     savedLabel: 'Saved',
-    searchLabel: 'Search destinations',
+    searchLabel: 'Browse destinations',
     profileLabel: (name: string) => `Profile for ${name}`,
     signInLabel: 'Sign in',
     openMenuLabel: 'Open menu',

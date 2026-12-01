@@ -2,16 +2,14 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\Concerns\ValidatesEmail;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
 class ResetPasswordRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
+    use ValidatesEmail;
 
     /**
      * Get the validation rules that apply to the request.
@@ -22,7 +20,7 @@ class ResetPasswordRequest extends FormRequest
     {
         return [
             'token' => ['required'],
-            'email' => ['required', 'email'],
+            'email' => $this->emailRules(),
             'password' => ['required', 'confirmed', Password::defaults()],
         ];
     }

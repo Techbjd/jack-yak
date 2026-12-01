@@ -16,13 +16,15 @@ export const aboutStoryCopy = {
     planImageAlt: 'Cyclist on a high Himalayan trail',
 } as const;
 
-export const aboutDifferenceParagraphs: string[] = [
-    'Nepal is a country of remarkable diversity, where every mountain trail, ancient temple, peaceful lake, and vibrant village has a story waiting to be discovered. JackYak was created to bring those stories closer to travelers through reliable information, authentic local insights, and carefully crafted travel experiences.',
-    'Instead of simply showing you where to go, we help you understand what makes each destination unique, empowering you to travel with confidence, respect local cultures, and create unforgettable memories along the way.',
-];
-
+/** Shared story paragraph: the Journey Story intro and the second
+ * Difference paragraph are the same text by design. */
 export const aboutStoryIntro: string =
     'Instead of simply showing you where to go, we help you understand what makes each destination unique, empowering you to travel with confidence, respect local cultures, and create unforgettable memories along the way.';
+
+export const aboutDifferenceParagraphs: string[] = [
+    'Nepal is a country of remarkable diversity, where every mountain trail, ancient temple, peaceful lake, and vibrant village has a story waiting to be discovered. JackYak was created to bring those stories closer to travelers through reliable information, authentic local insights, and carefully crafted travel experiences.',
+    aboutStoryIntro,
+];
 
 export const aboutPillars: AboutPillar[] = [
     {

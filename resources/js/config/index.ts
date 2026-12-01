@@ -83,9 +83,6 @@ export {
     travelerUnit,
 } from './booking';
 
-export { COLORS, ColorsContext, useColors, setRootColors } from './colors';
-export type { Colors } from './colors';
-
 export {
     fontPrimary,
     fontQuote,
@@ -94,7 +91,6 @@ export {
     destCardTitle,
     pageShell,
     sectionPadding,
-    sectionContainer,
     sectionInner,
     sectionPadX,
     headingSection,

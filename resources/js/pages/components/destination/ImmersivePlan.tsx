@@ -1,16 +1,20 @@
-import { useState } from 'react';
-import { fontPrimary, imagePlaceholder, sectionInner } from '@/config/theme';
+import { lazy, Suspense } from 'react';
+import { contentFrame, fontPrimary, imagePlaceholder } from '@/config/theme';
 import { immersiveExperiences, immersivePlanCopy } from '@/config/destination';
 import { IMAGES } from '@/config/images';
 import { cn } from '@/lib/utils';
+import { useModalState } from '@/lib/useModalState';
 import CoverImage from '@/components/ui/CoverImage';
 import CtaButton from '@/components/ui/CtaButton';
-import CheckAvailability from '../booking/CheckAvailability';
+
+// The booking dialog is only fetched the first time it is opened.
+const CheckAvailability = lazy(() => import('../booking/CheckAvailability'));
 
 export default function ImmersivePlan() {
-    const [availabilityOpen, setAvailabilityOpen] = useState(false);
+    const [availabilityOpen, openAvailability, closeAvailability] =
+        useModalState();
     return (
-        <section className={cn(sectionInner, 'flex flex-col py-8 md:py-12')}>
+        <section className={cn(contentFrame, 'flex flex-col py-8 md:py-12')}>
             <div className="rounded-immersive md:min-h-immersive grid grid-cols-2 items-stretch overflow-hidden md:grid-cols-12">
                 <div className="bg-surface-warm flex flex-col justify-center gap-4 p-5 md:col-span-5 md:gap-5 md:p-8 lg:gap-6 lg:px-16 lg:py-10">
                     <h2
@@ -30,7 +34,7 @@ export default function ImmersivePlan() {
                         {immersiveExperiences.body}
                     </p>
                     <CtaButton
-                        onClick={() => setAvailabilityOpen(true)}
+                        onClick={openAvailability}
                         shape="block"
                         className={cn(
                             fontPrimary,
@@ -39,10 +43,14 @@ export default function ImmersivePlan() {
                     >
                         {immersivePlanCopy.cta}
                     </CtaButton>
-                    <CheckAvailability
-                        open={availabilityOpen}
-                        onClose={() => setAvailabilityOpen(false)}
-                    />
+                    <Suspense fallback={null}>
+                        {availabilityOpen && (
+                            <CheckAvailability
+                                open={availabilityOpen}
+                                onClose={closeAvailability}
+                            />
+                        )}
+                    </Suspense>
                 </div>
                 <div
                     className={cn(

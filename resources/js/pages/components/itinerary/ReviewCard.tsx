@@ -15,7 +15,7 @@ function ReviewArticle({ review }: { review: TrekReview }) {
             aria-label={`Review by ${review.name}`}
             className={cn(
                 itinCard,
-                'md:border-card-line flex w-10/12 shrink-0 flex-col gap-1.5 p-4 md:w-11/12 md:gap-2 md:p-6 lg:p-10',
+                'md:border-card-line flex w-full flex-col gap-1.5 p-4 md:gap-2 md:p-6',
             )}
         >
             <div className="flex w-full items-center gap-2.5 md:gap-4">
@@ -23,7 +23,7 @@ function ReviewArticle({ review }: { review: TrekReview }) {
                     src={review.avatar}
                     alt=""
                     loading="lazy"
-                    className="size-11 shrink-0 rounded-full object-cover md:size-16"
+                    className="size-11 shrink-0 rounded-full object-cover"
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
                     <p className="flex flex-wrap items-baseline gap-x-2">
@@ -89,7 +89,7 @@ function ReviewArticle({ review }: { review: TrekReview }) {
             <div
                 role="group"
                 aria-label={review.photosLabel}
-                className="hidden w-full flex-wrap gap-3 md:mt-5 md:flex"
+                className="hidden w-full flex-wrap gap-2 md:mt-4 md:flex"
             >
                 {review.photos.map((src, i) => (
                     <img
@@ -97,7 +97,7 @@ function ReviewArticle({ review }: { review: TrekReview }) {
                         src={src}
                         alt={`${review.photosLabel} ${i + 1}`}
                         loading="lazy"
-                        className="h-24 w-24 shrink-0 rounded-2xl object-cover lg:h-32 lg:w-32"
+                        className="size-20 shrink-0 rounded-2xl object-cover"
                     />
                 ))}
             </div>
@@ -118,7 +118,7 @@ export default function ReviewCard() {
                 id="reviews-heading"
                 titleClassName={cn(itinH2, 'md:text-review-ink')}
             />
-            <div className="no-scrollbar flex w-full gap-4 overflow-x-auto overscroll-x-contain md:gap-6 md:pb-2">
+            <div className="grid w-full grid-cols-1 gap-4 md:gap-6 xl:grid-cols-2 xl:gap-x-[8%]">
                 {trekReviews.map((review) => (
                     <ReviewArticle
                         key={`${review.name}-${review.country}`}

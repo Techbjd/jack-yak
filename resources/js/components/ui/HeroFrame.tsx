@@ -23,9 +23,14 @@ interface HeroFrameProps {
     headerTone?: 'onDark' | 'onLight';
     /**
      * Remove the md/lg horizontal padding so the frame imagery stretches
-     * edge-to-edge (used by the about hero).
+     * edge-to-edge (used by the about + destination heroes).
      */
     fullBleed?: boolean;
+    /**
+     * Replaces the default tagline classes when a hero's tagline uses its
+     * own type scale or width (fontPrimary still applies).
+     */
+    taglineClassName?: string;
 }
 
 /**
@@ -33,6 +38,10 @@ interface HeroFrameProps {
  * centered white frame, aspect box, live region, optional tagline.
  * Only the imagery differs per page.
  */
+/** Default tagline classes; `taglineClassName` replaces them wholesale. */
+const heroTaglineClasses =
+    'text-sm-base text-text-primary md:text-md-lg mx-auto mt-6 w-full max-w-hero-tagline px-6 text-center leading-snug font-medium md:mt-8 md:max-w-md md:px-0';
+
 export default function HeroFrame({
     backdrop,
     children,
@@ -42,6 +51,7 @@ export default function HeroFrame({
     headerOverlay = false,
     headerTone = 'onLight',
     fullBleed = false,
+    taglineClassName,
 }: HeroFrameProps) {
     return (
         <div
@@ -53,14 +63,14 @@ export default function HeroFrame({
             {headerOverlay ? (
                 <>
                     <div className="lg:hidden">
-                        <Header tone="onLight" className='max-w-full' />
+                        <Header tone="onLight" />
                     </div>
                     <div className="absolute inset-x-0 top-0 z-20 hidden lg:block">
-                        <Header tone={headerTone} className='max-w-full' />
+                        <Header tone={headerTone} />
                     </div>
                 </>
             ) : (
-                <Header tone={headerTone} className='max-w-full'/>
+                <Header tone={headerTone} />
             )}
 
             <div
@@ -94,7 +104,7 @@ export default function HeroFrame({
                     <p
                         className={cn(
                             fontPrimary,
-                            'text-sm-base text-text-primary md:text-md-lg mx-auto mt-6 w-full max-w-hero-tagline px-6 text-center leading-snug font-medium md:mt-8 md:max-w-md md:px-0',
+                            taglineClassName ?? heroTaglineClasses,
                         )}
                     >
                         {tagline}

@@ -10,16 +10,19 @@ import {
     YAxis,
 } from 'recharts';
 import { cn } from '@/lib/utils';
-import {
-    itinCard,
-    itinUnitPillActive,
-    itinUnitPillBase,
-    itinUnitPillIdle,
-} from '@/config/theme';
+import { celsiusToFahrenheit, formatFeet } from '@/lib/units';
+import { itinCard } from '@/config/theme';
 import { altitudeProfile, trekWeather } from '@/config/itinerary';
-import AltitudeChart, { type AltitudeUnit } from './AltitudeChart';
+import AltitudeChart from './AltitudeChart';
+import UnitToggle from './UnitToggle';
+import { useAltitudeUnit } from './useAltitudeUnit';
+import {
+    ChartTooltipShell,
+    RotatedTick,
+    chartCursor,
+    type TickProps,
+} from './charts';
 import SectionHeading from '@/components/ui/SectionHeading';
-import useDesktop from './useDesktop';
 
 type Tab = 'daily' | 'monthly';
 type Unit = 'c' | 'f';
@@ -29,13 +32,11 @@ interface ChartRow {
     value: number;
     min: number;
     max: number;
+    meters?: number;
 }
 
-const toFeet = (meters: number): string =>
-    Math.round(meters * 3.28084).toLocaleString('en-US');
-
 const toUnit = (celsius: number, unit: Unit): number =>
-    unit === 'c' ? Math.round(celsius) : Math.round((celsius * 9) / 5 + 32);
+    unit === 'c' ? Math.round(celsius) : celsiusToFahrenheit(celsius);
 
 const unitSuffix = (unit: Unit): string =>
     unit === 'c' ? trekWeather.celsiusSuffix : trekWeather.fahrenheitSuffix;
@@ -51,7 +52,14 @@ function WeatherTooltip(props: {
         return null;
     }
     return (
-        <div className="font-inter shadow-card bg-bubble rounded-md px-2.5 py-1.5 text-xs leading-5 font-semibold whitespace-nowrap text-white">
+        <ChartTooltipShell>
+            {row.meters !== undefined && (
+                <p>
+                    {row.meters.toLocaleString('en-US')}{' '}
+                    {trekWeather.meterShort} / {formatFeet(row.meters)}{' '}
+                    {trekWeather.feetShort}
+                </p>
+            )}
             <p>
                 Min: {toUnit(row.min, unit)}
                 {unitSuffix(unit)}
@@ -60,36 +68,28 @@ function WeatherTooltip(props: {
                 Max: {toUnit(row.max, unit)}
                 {unitSuffix(unit)}
             </p>
-        </div>
+        </ChartTooltipShell>
     );
 }
 
-function DayTick(props: {
-    x?: number;
-    y?: number;
-    payload?: { value?: string };
-}): React.JSX.Element {
-    const { x = 0, y = 0, payload } = props;
-    return (
-        <text
-            x={x}
-            y={y + 12}
-            textAnchor="end"
-            fontSize={11}
-            transform={`rotate(-18 ${x} ${y + 12})`}
-            className="fill-slate-text font-inter"
-        >
-            {payload?.value}
-        </text>
-    );
-}
+const DayTick = ({ x, y, payload }: TickProps): React.JSX.Element => (
+    <RotatedTick
+        x={x}
+        y={y}
+        payload={payload}
+        angle={-18}
+        offsetY={12}
+        fontSize={11}
+        textAnchor="end"
+        className="fill-slate-text font-inter"
+    />
+);
 
 export default function WeatherCard() {
     const [tab, setTab] = useState<Tab>('daily');
     const [unit, setUnit] = useState<Unit>('c');
     const [monthIndex, setMonthIndex] = useState(0);
-    const [altUnit, setAltUnit] = useState<AltitudeUnit>('m');
-    const isDesktop = useDesktop();
+    const { unit: altUnit, setUnit: setAltUnit } = useAltitudeUnit();
 
     const count = trekWeather.months.length;
     const prev = (): void => setMonthIndex((i) => (i - 1 + count) % count);
@@ -104,7 +104,8 @@ export default function WeatherCard() {
             const min = d.min + offset;
             const max = d.max + offset;
             return {
-                label: `${d.day} (${d.meters.toLocaleString('en-US')} ${trekWeather.meterShort} / ${toFeet(d.meters)} ${trekWeather.feetShort})`,
+                label: d.day,
+                meters: d.meters,
                 min: toUnit(min, unit),
                 max: toUnit(max, unit),
                 value: toUnit(max, unit),
@@ -135,13 +136,6 @@ export default function WeatherCard() {
             activeTab === tab
                 ? 'border-cta bg-cta text-white'
                 : 'border-card-line text-slate-text md:text-slate-mute bg-white',
-        );
-
-    const unitPill = (active: boolean): string =>
-        cn(
-            itinUnitPillBase,
-            'h-alt-pill cursor-pointer px-3',
-            active ? itinUnitPillActive : itinUnitPillIdle,
         );
 
     return (
@@ -191,30 +185,22 @@ export default function WeatherCard() {
                         <span className="font-inter text-xs-sm tracking-itinerary-label text-pale md:text-xs-md font-semibold uppercase">
                             {trekWeather.tempIn}
                         </span>
-                        <button
-                            type="button"
-                            aria-pressed={unit === 'c'}
-                            onClick={() => setUnit('c')}
-                            className={unitPill(unit === 'c')}
-                        >
-                            {trekWeather.unitCelsius}
-                        </button>
-                        <button
-                            type="button"
-                            aria-pressed={unit === 'f'}
-                            onClick={() => setUnit('f')}
-                            className={unitPill(unit === 'f')}
-                        >
-                            {trekWeather.unitFahrenheit}
-                        </button>
+                        <UnitToggle
+                            unit={unit}
+                            onChange={setUnit}
+                            options={[
+                                { value: 'c', label: trekWeather.unitCelsius },
+                                {
+                                    value: 'f',
+                                    label: trekWeather.unitFahrenheit,
+                                },
+                            ]}
+                        />
                     </span>
                 </div>
 
                 <div className="md:h-graph-h h-weather-chart relative hidden w-full md:block">
-                    <ResponsiveContainer
-                        width={isDesktop ? 1100 : '100%'}
-                        height="100%"
-                    >
+                    <ResponsiveContainer width="100%" height="100%">
                         <LineChart
                             data={rows}
                             margin={{
@@ -250,10 +236,7 @@ export default function WeatherCard() {
                             />
                             <Tooltip
                                 content={<WeatherTooltip unit={unit} />}
-                                cursor={{
-                                    stroke: 'var(--color-chart-line)',
-                                    strokeOpacity: 0.3,
-                                }}
+                                cursor={chartCursor}
                             />
                             <Line
                                 type="monotone"
@@ -308,22 +291,20 @@ export default function WeatherCard() {
                             {altitudeProfile.altitudeIn}
                         </span>
                         <span className="ml-auto flex items-center gap-2">
-                            <button
-                                type="button"
-                                aria-pressed={altUnit === 'm'}
-                                onClick={() => setAltUnit('m')}
-                                className={unitPill(altUnit === 'm')}
-                            >
-                                {altitudeProfile.unitMeter}
-                            </button>
-                            <button
-                                type="button"
-                                aria-pressed={altUnit === 'ft'}
-                                onClick={() => setAltUnit('ft')}
-                                className={unitPill(altUnit === 'ft')}
-                            >
-                                {altitudeProfile.unitFeet}
-                            </button>
+                            <UnitToggle
+                                unit={altUnit}
+                                onChange={setAltUnit}
+                                options={[
+                                    {
+                                        value: 'm',
+                                        label: altitudeProfile.unitMeter,
+                                    },
+                                    {
+                                        value: 'ft',
+                                        label: altitudeProfile.unitFeet,
+                                    },
+                                ]}
+                            />
                         </span>
                     </div>
                     <div className="h-weather-chart relative w-full">

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Support\Throttle;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +23,12 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
         ]);
 
+        // The "guest" middleware (framework RedirectIfAuthenticated) sends
+        // authenticated users hitting login/register straight to the app,
+        // replacing the manual Auth::check() that used to live in the
+        // controllers' show() methods.
+        $middleware->redirectUsersTo(fn () => route('user'));
+
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);
@@ -39,7 +46,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $retry = (int) ($e->getHeaders()['Retry-After'] ?? 60);
 
                 return back()->withErrors([
-                    'email' => 'Too many attempts. Try again in '.$retry.' seconds.',
+                    'email' => Throttle::message($retry),
                 ]);
             }
 

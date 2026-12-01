@@ -7,19 +7,19 @@ use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
+    /**
+     * The route names of the public pages listed in the sitemap.
+     *
+     * @var list<string>
+     */
+    public const PUBLIC_ROUTE_NAMES = ['home', 'destinations', 'view-all', 'guide', 'about', 'itinerary'];
+
     public function __invoke(Request $request): Response
     {
         // These are all static pages, so there is no real content timestamp to
         // report. Omitting <lastmod> is better than emitting a date that
         // changes on every request, which crawlers read as low-quality churn.
-        $urls = collect([
-            'home',
-            'destinations',
-            'view-all',
-            'guide',
-            'about',
-            'itinerary',
-        ])->map(function (string $name): array {
+        $urls = collect(self::PUBLIC_ROUTE_NAMES)->map(function (string $name): array {
             return [
                 'loc' => route($name),
                 'changefreq' => 'weekly',

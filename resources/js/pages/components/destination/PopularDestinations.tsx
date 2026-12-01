@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { destCardTitle, fontPrimary, sectionPadX } from '@/config/theme';
+import { contentFrame, destCardTitle, fontPrimary } from '@/config/theme';
 import CoverImage from '@/components/ui/CoverImage';
 import {
     popularDestinations,
@@ -26,7 +26,7 @@ export default function PopularDestinations({
                 <div
                     className={cn(
                         'flex items-center justify-between',
-                        sectionPadX,
+                        contentFrame,
                     )}
                 >
                     <div className="flex flex-col gap-2">
@@ -35,7 +35,7 @@ export default function PopularDestinations({
                     </div>
                     <div className="bg-bg-placeholder h-4 w-20 animate-pulse rounded" />
                 </div>
-                <div className={cn('hidden md:block', sectionPadX)}>
+                <div className={cn('hidden md:block', contentFrame)}>
                     <div className="bg-bg-placeholder h-8 w-2/3 animate-pulse rounded" />
                 </div>
                 <div className="no-scrollbar w-full overflow-x-auto md:hidden">
@@ -55,7 +55,7 @@ export default function PopularDestinations({
                 <div
                     className={cn(
                         'hidden md:grid md:grid-cols-5 md:gap-6',
-                        sectionPadX,
+                        contentFrame,
                     )}
                 >
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -73,7 +73,10 @@ export default function PopularDestinations({
     return (
         <section className="flex w-full flex-col gap-6 py-8 md:py-12">
             <div
-                className={cn('flex items-center justify-between', sectionPadX)}
+                className={cn(
+                    'flex items-center justify-between',
+                    contentFrame,
+                )}
             >
                 <SectionHeading
                     title={popularHeader.eyebrow}
@@ -92,7 +95,7 @@ export default function PopularDestinations({
                 className={cn(
                     fontPrimary,
                     'text-3xl-4xl text-text-primary hidden leading-snug font-bold md:block',
-                    sectionPadX,
+                    contentFrame,
                 )}
             >
                 {popularHeader.question}
@@ -131,7 +134,7 @@ export default function PopularDestinations({
             <div
                 className={cn(
                     'hidden md:grid md:grid-cols-5 md:gap-6',
-                    sectionPadX,
+                    contentFrame,
                 )}
             >
                 {popularDestinations

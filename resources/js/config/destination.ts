@@ -1,4 +1,3 @@
-import { COLORS } from './colors';
 import { IMAGES } from './images';
 import { siteRoutes } from './site';
 
@@ -63,51 +62,146 @@ export interface DestinationCard {
     mobileOnly?: boolean;
 }
 
-export const popularDestinations: DestinationCard[] = [
-    {
-        name: 'Mount Everest (Sagarmatha)',
+/**
+ * Canonical destination facts, one record per destination-card subject —
+ * the ten Nepali destinations plus the view-all-only photo views / on-site
+ * experiences (stupa panorama, Everest prayer flags, Chitwan safaris).
+ * Every section below picks records from here and adds only its own
+ * presentation data (image, variant, layout), so names, provinces, taglines
+ * and durations stay in sync across pages.
+ */
+interface Destination {
+    name: string;
+    tagline: string;
+    province: string;
+    days: string;
+}
+
+const destinationRecords = {
+    everest: {
+        name: 'Mount Everest',
+        tagline: 'Highest Peak',
         province: 'Koshi Province',
-        image: IMAGES.destination.mountEverest,
-        href: itineraryPageHref,
+        days: '12–16 Days',
     },
-    {
+    langtang: {
         name: 'Langtang Valley',
+        tagline: 'Glacier Valley',
         province: 'Bagmati Province',
-        image: IMAGES.destination.langtangMountain,
-        href: itineraryPageHref,
+        days: '7–10 Days',
     },
-    {
+    pokhara: {
         name: 'Pokhara',
+        tagline: 'Lake City',
         province: 'Gandaki Province',
-        image: IMAGES.destination.pokharaLake,
-        href: itineraryPageHref,
+        days: '3–5 Days',
     },
-    {
+    mardi: {
         name: 'Mardi Himal',
+        tagline: 'Ridge Trek',
         province: 'Gandaki Province',
-        image: IMAGES.destination.mardiHimal,
-        href: itineraryPageHref,
+        days: '5–7 Days',
     },
-    {
-        name: 'Mustang (Upper Mustang)',
+    mustang: {
+        name: 'Upper Mustang',
+        tagline: 'Forbidden Kingdom',
         province: 'Gandaki Province',
-        image: IMAGES.destination.upperMustang,
-        href: itineraryPageHref,
+        days: '10–14 Days',
     },
-    {
-        name: 'Chitwan Rhino',
+    chitwan: {
+        name: 'Chitwan',
+        tagline: 'Wildlife Safari',
         province: 'Terai Region',
-        image: IMAGES.destination.chitwanRhino,
-        href: itineraryPageHref,
-        mobileOnly: true,
+        days: '2–3 Days',
     },
-    {
-        name: 'Kathmandu Temple',
+    kathmandu: {
+        name: 'Kathmandu',
+        tagline: 'Heritage Sites',
         province: 'Bagmati Province',
-        image: IMAGES.destination.kathmanduTemple,
-        href: itineraryPageHref,
-        mobileOnly: true,
+        days: '2–3 Days',
     },
+    swayambhu: {
+        name: 'Swayambhu Stupa',
+        tagline: 'Heritage Site',
+        province: 'Bagmati Province',
+        days: '1–2 Days',
+    },
+    stupaPanorama: {
+        name: 'Stupa Panorama',
+        tagline: 'Mountain Views',
+        province: 'Bagmati Province',
+        days: '1–2 Days',
+    },
+    elephantSafari: {
+        name: 'Elephant Safari',
+        tagline: 'Jungle Safari',
+        province: 'Terai Region',
+        days: '1–2 Days',
+    },
+    jeepSafari: {
+        name: 'Jeep Safari',
+        tagline: 'Jungle Safari',
+        province: 'Terai Region',
+        days: '1–2 Days',
+    },
+    canoeSafari: {
+        name: 'Canoe Safari',
+        tagline: 'River Safari',
+        province: 'Terai Region',
+        days: '1–2 Days',
+    },
+    tilicho: {
+        name: 'Tilicho Lake',
+        tagline: 'Highest Lake',
+        province: 'Gandaki Province',
+        days: '8–12 Days',
+    },
+    everestFlags: {
+        name: 'Everest Flags',
+        tagline: 'Prayer Flags',
+        province: 'Koshi Province',
+        days: '12–16 Days',
+    },
+    gokyo: {
+        name: 'Gokyo Lakes',
+        tagline: 'Turquoise Lakes',
+        province: 'Koshi Province',
+        days: '10–13 Days',
+    },
+} satisfies Record<string, Destination>;
+
+/** Popular strip card: name + province only, plus an optional mobile flag. */
+function popularCard(
+    record: Destination,
+    image: string,
+    extra?: Pick<DestinationCard, 'mobileOnly'>,
+): DestinationCard {
+    return {
+        name: record.name,
+        province: record.province,
+        image,
+        href: itineraryPageHref,
+        ...extra,
+    };
+}
+
+export const popularDestinations: DestinationCard[] = [
+    popularCard(destinationRecords.everest, IMAGES.destination.mountEverest),
+    popularCard(
+        destinationRecords.langtang,
+        IMAGES.destination.langtangMountain,
+    ),
+    popularCard(destinationRecords.pokhara, IMAGES.destination.pokharaLake),
+    popularCard(destinationRecords.mardi, IMAGES.destination.mardiHimal),
+    popularCard(destinationRecords.mustang, IMAGES.destination.upperMustang),
+    popularCard(destinationRecords.chitwan, IMAGES.destination.chitwanRhino, {
+        mobileOnly: true,
+    }),
+    popularCard(
+        destinationRecords.kathmandu,
+        IMAGES.destination.kathmanduTemple,
+        { mobileOnly: true },
+    ),
 ];
 
 export const featuredTabs: string[] = [
@@ -147,127 +241,46 @@ export interface ViewAllDestination {
     href: string;
 }
 
+/** View-all grid card: canonical facts + the grid's own image. */
+function viewAllCard(record: Destination, image: string): ViewAllDestination {
+    return {
+        name: record.name,
+        tagline: record.tagline,
+        province: record.province,
+        days: record.days,
+        image,
+        href: itineraryPageHref,
+    };
+}
+
 export const viewAllDestinations: ViewAllDestination[] = [
-    {
-        name: 'Mount Everest',
-        tagline: 'Highest Peak',
-        province: 'Koshi Province',
-        days: '12–16 Days',
-        image: IMAGES.viewAll.mounteverestFirst,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Swayambhu Stupa',
-        tagline: 'Heritage Site',
-        province: 'Bagmati Province',
-        days: '1–2 Days',
-        image: IMAGES.destination.swayambhuStupa,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Pokhara Lakeside',
-        tagline: 'Lake City',
-        province: 'Gandaki Province',
-        days: '3–5 Days',
-        image: IMAGES.viewAll.pokharaFirst,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Langtang Valley',
-        tagline: 'Glacier Valley',
-        province: 'Bagmati Province',
-        days: '7–10 Days',
-        image: IMAGES.viewAll.langtangValley,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Mardi Himal',
-        tagline: 'Ridge Trek',
-        province: 'Gandaki Province',
-        days: '5–7 Days',
-        image: IMAGES.viewAll.mardiHimal,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Upper Mustang',
-        tagline: 'Forbidden Kingdom',
-        province: 'Gandaki Province',
-        days: '10–14 Days',
-        image: IMAGES.viewAll.upperMustang,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Chitwan Safari',
-        tagline: 'Wildlife Safari',
-        province: 'Terai Region',
-        days: '2–3 Days',
-        image: IMAGES.viewAll.chitwanSafari,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Kathmandu Durbar',
-        tagline: 'Heritage Sites',
-        province: 'Bagmati Province',
-        days: '2–3 Days',
-        image: IMAGES.destination.kathmanduTemple,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Stupa Panorama',
-        tagline: 'Mountain Views',
-        province: 'Bagmati Province',
-        days: '1–2 Days',
-        image: IMAGES.viewAll.stupaPanorama,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Elephant Safari',
-        tagline: 'Jungle Safari',
-        province: 'Terai Region',
-        days: '1–2 Days',
-        image: IMAGES.viewAll.elephantSafari,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Jeep Safari',
-        tagline: 'Jungle Safari',
-        province: 'Terai Region',
-        days: '1–2 Days',
-        image: IMAGES.destination.featured.jeepSafari,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Canoe Safari',
-        tagline: 'River Safari',
-        province: 'Terai Region',
-        days: '1–2 Days',
-        image: IMAGES.viewAll.canoeSafari,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Tilicho Lake',
-        tagline: 'Highest Lake',
-        province: 'Gandaki Province',
-        days: '8–12 Days',
-        image: IMAGES.featured.tilichoLake,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Everest Flags',
-        tagline: 'Prayer Flags',
-        province: 'Koshi Province',
-        days: '12–16 Days',
-        image: IMAGES.viewAll.everestFlags,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Gokyo Lakes',
-        tagline: 'Turquoise Lakes',
-        province: 'Koshi Province',
-        days: '10–13 Days',
-        image: IMAGES.featured.gokyoLake,
-        href: itineraryPageHref,
-    },
+    viewAllCard(destinationRecords.everest, IMAGES.viewAll.mounteverestFirst),
+    viewAllCard(
+        destinationRecords.swayambhu,
+        IMAGES.destination.swayambhuStupa,
+    ),
+    viewAllCard(destinationRecords.pokhara, IMAGES.viewAll.pokharaFirst),
+    viewAllCard(destinationRecords.langtang, IMAGES.viewAll.langtangValley),
+    viewAllCard(destinationRecords.mardi, IMAGES.viewAll.mardiHimal),
+    viewAllCard(destinationRecords.mustang, IMAGES.viewAll.upperMustang),
+    viewAllCard(destinationRecords.chitwan, IMAGES.viewAll.chitwanSafari),
+    viewAllCard(
+        destinationRecords.kathmandu,
+        IMAGES.destination.kathmanduTemple,
+    ),
+    viewAllCard(destinationRecords.stupaPanorama, IMAGES.viewAll.stupaPanorama),
+    viewAllCard(
+        destinationRecords.elephantSafari,
+        IMAGES.viewAll.elephantSafari,
+    ),
+    viewAllCard(
+        destinationRecords.jeepSafari,
+        IMAGES.destination.featured.jeepSafari,
+    ),
+    viewAllCard(destinationRecords.canoeSafari, IMAGES.viewAll.canoeSafari),
+    viewAllCard(destinationRecords.tilicho, IMAGES.featured.tilichoLake),
+    viewAllCard(destinationRecords.everestFlags, IMAGES.viewAll.everestFlags),
+    viewAllCard(destinationRecords.gokyo, IMAGES.featured.gokyoLake),
 ];
 export const destinationFeaturedCards: FeaturedCard[] = [
     {
@@ -329,57 +342,61 @@ export interface GuideTopDestination {
     href: string;
 }
 
+/** Guide card: maps canonical facts to the view-model field names. */
+function guideCard(record: Destination, image: string): GuideTopDestination {
+    return {
+        name: record.name,
+        subtitle: record.tagline,
+        province: record.province,
+        duration: record.days,
+        image,
+        href: itineraryPageHref,
+    };
+}
+
 export const guideTopDestinations: GuideTopDestination[] = [
-    {
-        name: 'Mount Everest',
-        subtitle: 'Highest Peak on Earth',
-        province: 'Koshi Province',
-        duration: '12–16 Days',
-        image: IMAGES.guide.everest,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Pokhara',
-        subtitle: 'Lakeside Paradise',
-        province: 'Gandaki Province',
-        duration: '2–5 Days',
-        image: IMAGES.guide.pokhara,
-        href: itineraryPageHref,
-    },
-    {
-        name: 'Chitwan',
-        subtitle: 'Wildlife Safari',
-        province: 'Bagmati Province',
-        duration: '2–3 Days',
-        image: IMAGES.guide.chitwan,
-        href: itineraryPageHref,
-    },
+    guideCard(destinationRecords.everest, IMAGES.guide.everest),
+    guideCard(destinationRecords.pokhara, IMAGES.guide.pokhara),
+    guideCard(destinationRecords.chitwan, IMAGES.guide.chitwan),
 ];
 
 export interface HomeTopDestination {
     name: string;
     subtitle: string;
     image: string;
+    href: string;
     variant: 'sm' | 'lg';
 }
+
+/** Design card sizes (px) for the home Top Destinations grid variants. */
+export const homeTopDestinationSizes: Record<
+    HomeTopDestination['variant'],
+    { width: number; height: number }
+> = {
+    sm: { width: 258, height: 391 },
+    lg: { width: 284, height: 424 },
+};
 
 export const homeTopDestinations: HomeTopDestination[] = [
     {
         name: 'Tilicho Lake',
         subtitle: 'Scenic Lake',
         image: IMAGES.featured.tilichoLake,
+        href: itineraryPageHref,
         variant: 'sm',
     },
     {
         name: 'Mount Everest',
         subtitle: 'Highest Peak',
         image: IMAGES.featured.everestPrayerFlags,
+        href: itineraryPageHref,
         variant: 'lg',
     },
     {
         name: 'Gokyo Lake',
         subtitle: 'Sacred Lake',
         image: IMAGES.featured.gokyoLake,
+        href: itineraryPageHref,
         variant: 'sm',
     },
 ];
@@ -405,7 +422,6 @@ export interface DestinationHeroSlide {
         fontSize: number;
         /** Horizontal squeeze applied about x so advance width fits. */
         scaleX: number;
-        color: string;
     };
 }
 
@@ -426,7 +442,6 @@ export const destinationHeroSlides: DestinationHeroSlide[] = [
             y: 704,
             fontSize: 514,
             scaleX: 0.9851,
-            color: COLORS.text_primary,
         },
     },
     {
@@ -441,7 +456,6 @@ export const destinationHeroSlides: DestinationHeroSlide[] = [
             y: 650,
             fontSize: 514,
             scaleX: 1,
-            color: COLORS.text_primary,
         },
     },
     {
@@ -455,7 +469,6 @@ export const destinationHeroSlides: DestinationHeroSlide[] = [
             y: 730,
             fontSize: 514,
             scaleX: 1,
-            color: COLORS.text_primary,
         },
     },
 ];

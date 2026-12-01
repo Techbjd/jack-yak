@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 import { modalCopy } from '@/config/site';
 
 interface ModalProps {
@@ -22,72 +23,19 @@ export default function Modal({
     panelClassName,
 }: ModalProps) {
     const panelRef = useRef<HTMLDivElement>(null);
-    // Portal target guard: document doesn't exist during SSR.
-    const [mounted, setMounted] = useState(false);
 
-    useEffect(() => {
-        setMounted(true);
-        return () => {
-            setMounted(false);
-        };
-    }, []);
+    useFocusTrap({ ref: panelRef, active: open, onClose, initialFocus: 'self' });
 
-    const onCloseRef = useRef(onClose);
-
-    useEffect(() => {
-        onCloseRef.current = onClose;
-    }, [onClose]);
-    useEffect(() => {
-        if (!open) {
-            return;
-        }
-        const panel = panelRef.current;
-        const previouslyFocused = document.activeElement as HTMLElement | null;
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                onCloseRef.current();
-                return;
-            }
-            if (e.key !== 'Tab' || !panel) {
-                return;
-            }
-            const focusables = panel.querySelectorAll<HTMLElement>(
-                'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
-            );
-            if (focusables.length === 0) {
-                e.preventDefault();
-                return;
-            }
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        };
-
-        document.addEventListener('keydown', onKey);
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        panel?.focus();
-        return () => {
-            document.removeEventListener('keydown', onKey);
-            document.body.style.overflow = previousOverflow;
-            previouslyFocused?.focus();
-        };
-    }, [open]);
-
-    if (!open || !mounted) {
+    if (!open) {
         return null;
     }
 
     // Portalled to <body> so the dialog always paints above page sections
     // (e.g. Home's `relative z-10` Sections), which would otherwise trap a
     // fixed overlay in their own stacking context.
-    return createPortal(
+    return typeof document === 'undefined'
+        ? null
+        : createPortal(
         <div className="fixed inset-0 z-modal flex items-end justify-center sm:items-center sm:p-6">
             <div
                 aria-hidden

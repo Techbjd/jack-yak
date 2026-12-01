@@ -1,16 +1,13 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import {
-    itinCard,
-    itinUnitPillActive,
-    itinUnitPillBase,
-    itinUnitPillIdle,
-} from '@/config/theme';
+import { itinCard } from '@/config/theme';
 import { altitudeProfile, type AltitudeStop } from '@/config/itinerary';
-import AltitudeChart, { type AltitudeUnit } from './AltitudeChart';
+import AltitudeChart from './AltitudeChart';
 import SectionHeading from '@/components/ui/SectionHeading';
 import useDesktop from './useDesktop';
+import UnitToggle from './UnitToggle';
+import { useAltitudeUnit } from './useAltitudeUnit';
 
 interface AltitudeProfileProps {
     title: string;
@@ -21,7 +18,7 @@ export default function AltitudeProfile({
     title,
     stops,
 }: AltitudeProfileProps) {
-    const [unit, setUnit] = useState<AltitudeUnit>('m');
+    const { unit, setUnit } = useAltitudeUnit();
     const chartRef = useRef<HTMLDivElement>(null);
     const isDesktop = useDesktop();
 
@@ -42,14 +39,6 @@ export default function AltitudeProfile({
         URL.revokeObjectURL(url);
     };
 
-    const pill = (active: boolean, size: string): string =>
-        cn(
-            itinUnitPillBase,
-            'leading-itinerary-19',
-            size,
-            active ? itinUnitPillActive : itinUnitPillIdle,
-        );
-
     return (
         <section aria-label={title} className="flex w-full flex-col gap-2.5">
             <SectionHeading variant="rail" title={title} />
@@ -63,28 +52,15 @@ export default function AltitudeProfile({
                     <span className="font-inter text-xs-sm tracking-itinerary-label text-pale md:text-xs-md leading-5 font-semibold uppercase">
                         {altitudeProfile.altitudeIn}
                     </span>
-                    <button
-                        type="button"
-                        aria-pressed={unit === 'm'}
-                        onClick={() => setUnit('m')}
-                        className={pill(
-                            unit === 'm',
-                            'h-alt-pill cursor-pointer px-3',
-                        )}
-                    >
-                        {altitudeProfile.unitMeter}
-                    </button>
-                    <button
-                        type="button"
-                        aria-pressed={unit === 'ft'}
-                        onClick={() => setUnit('ft')}
-                        className={pill(
-                            unit === 'ft',
-                            'h-alt-pill cursor-pointer px-3',
-                        )}
-                    >
-                        {altitudeProfile.unitFeet}
-                    </button>
+                    <UnitToggle
+                        unit={unit}
+                        onChange={setUnit}
+                        className="leading-itinerary-19"
+                        options={[
+                            { value: 'm', label: altitudeProfile.unitMeter },
+                            { value: 'ft', label: altitudeProfile.unitFeet },
+                        ]}
+                    />
                     <button
                         type="button"
                         onClick={downloadSvg}
@@ -99,7 +75,6 @@ export default function AltitudeProfile({
                         </span>
                     </button>
                 </div>
-                {}
                 <div ref={chartRef} className="md:h-graph-h h-60 w-full">
                     <AltitudeChart
                         unit={unit}

@@ -7,31 +7,43 @@ import TopDestinations from './components/home/TopDestination';
 import Section from '@/components/ui/Section';
 import AppLayout from '@/layouts/AppLayout';
 import { IMAGES } from '@/config/images';
-import { mountainDividerAlt } from '@/config/home';
 import { pageSeo } from '@/config/seo';
 
 export default function Home() {
     return (
         <AppLayout seo={pageSeo.home}>
-            <Hero />
-            <div className="md:py-home-section relative z-20 flex w-full flex-col items-center gap-16 py-16 md:gap-20">
+            <Section width="full">
+                <Hero />
+            </Section>
+            <Section
+                width="full"
+                y="py-16 xl:py-0 md:py-home-section xl:pt-[calc(98.125vw_-_1070px)] xl:pb-home-map-bottom"
+                className="relative z-20 flex flex-col items-center gap-25 md:gap-20 xl:gap-14"
+            >
                 <NepalMap />
                 <MapQuote />
-            </div>
-            <Section className="relative z-10 pb-3">
+            </Section>
+            <Section width="full" className="relative z-10">
                 <AboutJackyak />
             </Section>
-            <div className="relative z-10 hidden w-full md:block">
+            <Section
+                width="full"
+                y="xl:mt-home-divider-top"
+                className="relative z-10 hidden md:block"
+            >
                 <img
                     src={IMAGES.home.mountainDivider}
-                    alt={mountainDividerAlt}
-                    className="m-auto h-auto w-full object-cover p-12"
+                    alt=""
+                    width={1430}
+                    height={258}
+                    loading="lazy"
+                    className="m-auto h-auto w-full object-cover"
                 />
-            </div>
-            <Section className="relative z-10">
+            </Section>
+            <Section width="full" className="relative z-10">
                 <DiscoverNepal />
             </Section>
-            <Section className="relative z-10">
+            <Section width="full" className="relative z-10">
                 <TopDestinations />
             </Section>
         </AppLayout>

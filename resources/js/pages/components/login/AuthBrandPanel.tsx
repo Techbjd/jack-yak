@@ -18,7 +18,7 @@ export default function AuthBrandPanel({
     note,
 }: AuthBrandPanelProps) {
     return (
-        <div className="bg-brand flex flex-col justify-between gap-10 p-8 text-white md:p-10">
+        <div className="bg-navy flex flex-col justify-between gap-10 p-8 text-white md:p-10">
             <div>
                 <p
                     className={cn(

@@ -12,10 +12,6 @@ class UserController extends Controller
     {
         $user = $request->user();
 
-        $availabilityCount = $user ? $user->availabilityRequests()->count() : 0;
-        $reviewCount = $user ? $user->reviews()->count() : 0;
-        $quizCount = $user ? $user->quizSubmissions()->count() : 0;
-
         $recentAvailability = $user
             ? $user->availabilityRequests()->latest()->limit(3)->get(['id', 'date', 'travelers', 'duration', 'looking_for'])
             : collect();
@@ -25,11 +21,6 @@ class UserController extends Controller
             : collect();
 
         return Inertia::render('User', [
-            'stats' => [
-                'availabilityRequests' => $availabilityCount,
-                'reviews' => $reviewCount,
-                'quizSubmissions' => $quizCount,
-            ],
             'recentAvailability' => $recentAvailability,
             'recentReviews' => $recentReviews,
         ]);

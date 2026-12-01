@@ -28,25 +28,19 @@
     --color-navy-light: #253a55;
     --color-navy-gradient: #5180bb;
     --color-teal: #2d8a8a;
-    --color-orange: #ff7a00;
-    --color-blue-icon: #60a5fa;
 
     --color-text-primary: #334155;
     --color-text-white: #ffffff;
 
-    --color-bg-cream: #f7f2ee;
-    --color-bg-warm: #f9f4f0;
     --color-bg-placeholder: #d9d9d9;
     --color-progress: #4b5563;
 
-    --color-brand: #0e1b2b;
     --color-ink: #253a55;
     --color-cta: #2d8a8a;
     --color-cta-accent: #ff7a00;
     --color-cta-ember: #ff5728;
     --color-surface-warm: #f9f4f0;
     --color-surface-cream: #f7f2ee;
-    --color-icon-accent: #60a5fa;
     --color-quote-blush: #f8e2d3;
     --color-canvas: #f8fafc;
     --color-steel: #667085;
@@ -95,9 +89,24 @@
     --container-content-lg: 605px;
     --container-map: 900px;
     --container-container: 1440px;
+    /* 3 × 396px cards + 2 × 25px gaps, centred inside the 1440 frame. */
+    --container-viewall: 1238px;
 
-    --spacing-card-w: 117px;
-    --spacing-card-h: 97px;
+    /*
+     * Shared 1440 design frame.
+     * At 1440px this is exactly 74px a side (content 1292px), matching the
+     * itinerary design. It falls back to the site's 24px mobile gutter and
+     * scales fluidly in between; wider screens stay capped by max-w-container.
+     */
+    --spacing-page-gutter: clamp(24px, 5.14vw, 74px);
+
+    /*
+     * Header insets at 1440px: the Figma frame places the nav content
+     * asymmetrically inside the container (97px right / 102px left).
+     */
+    --spacing-header-inset-r: 97px;
+    --spacing-header-inset-l: 102px;
+
     --spacing-logo: 91px;
     --spacing-logo-w: 91.84px;
     --spacing-sidebar: 183px;
@@ -121,13 +130,15 @@
     --leading-card-title: 14px;
     --leading-card-desktop: 22px;
     --leading-card-display: 33px;
+    --leading-body-lg: 33px;
     --leading-card-overlay: 25px;
     --tracking-card: 0.03em;
 
     --container-dest-title: 342px;
+    /* Top Destinations desktop grid (258/284/258 columns + 23px gaps). */
+    --container-dest-grid: 846px;
 
     --font-display: 'EB Garamond', Georgia, serif;
-    --color-ember: #ff5728;
     --text-xs-md: 12px;
     --text-about-highlight: 18px;
     --text-display: 64px;
@@ -137,6 +148,7 @@
     --text-modal: 40px;
     --leading-section-xl: 82px;
     --leading-about: 49px;
+    --leading-viewall-title: 49px;
     --leading-display-tight: 1.05;
     --leading-story-title: 1.1656;
     --leading-story-quote: 1.6973;
@@ -160,7 +172,6 @@
     --color-sky-tint: #e8f8fe;
     --color-sky-line: rgba(0, 174, 239, 0.3);
     --color-wa: #25d366;
-    --color-badge-teal: #62a7a7;
     --color-card-line: #e2e8f0;
     --color-gallery-shade: rgba(8, 20, 30, 0.55);
     --color-count-overlay: rgba(2, 32, 56, 0.08);
@@ -182,7 +193,6 @@
     --spacing-itinerary-thumb-h: 93px;
     --spacing-day-thumb-w: 103px;
     --spacing-day-thumb-h: 101px;
-    --spacing-day-text-w: 145px;
     --spacing-day-card-h: 127px;
     --spacing-day-card-desktop-h: 144px;
     --spacing-cta-thumb-w: 268px;
@@ -193,7 +203,6 @@
     --spacing-day-thumb-desktop-w: 189px;
     --spacing-day-thumb-desktop-h: 136px;
     --spacing-graph-h: 400px;
-    --spacing-graph-card-w: 1150px;
     --leading-itinerary-19: 19px;
     --leading-itinerary-22: 22px;
     --leading-itinerary-23: 23px;
@@ -225,6 +234,16 @@
     --spacing-dest-badge-top: 18px;
     --spacing-dest-badge-w: 184px;
     --spacing-dest-panel: 27px;
+    /* View All page rhythm, measured from the 1440px design. */
+    --spacing-viewall-top: 59px;
+    --spacing-viewall-grid-top: 13px;
+    --spacing-viewall-row: 31px;
+    --spacing-viewall-gap: 25px;
+    --spacing-viewall-pagination: 71px;
+    --spacing-viewall-bottom: 30px;
+    --spacing-viewall-page-w: 40px;
+    --spacing-viewall-page-h: 36px;
+    --spacing-viewall-page-gap: 7px;
     --spacing-day-meta-mb: 9px;
     --spacing-day-meta-gap: 11px;
     --spacing-quiz-check: 15px;
@@ -244,11 +263,12 @@
     --spacing-day-meta: 27px;
     --spacing-user-edit-sm: 29px;
     --spacing-review-photo: 30px;
-    --spacing-pagination-icon: 30px;
     --spacing-featured-tab-icon: 34px;
     --spacing-dest-card-mobile: 37px;
     --spacing-auth-field: 38px;
     --spacing-weather-tab: 38px;
+    /* Footer inner content starts 107px below the section top at xl. */
+    --spacing-footer-inner-top: 107px;
     --spacing-modal-button: 38px;
     --spacing-cta-pill-lg: 42px;
     --spacing-day-nav: 42px;
@@ -291,6 +311,25 @@
 
     --aspect-dest-mobile: 109 / 192;
     --container-map-quote: 1011px;
+
+    /* Home page rhythm, measured from the 1440px design. */
+    --spacing-home-hero-pt: 59px;
+    /* Hero frame is height-locked to 1070px at xl (Figma artboard). */
+    --spacing-home-hero-h: 1070px;
+    --spacing-home-map-top: 343px;
+    --spacing-home-map-bottom: 271px;
+    --spacing-home-about-gap: 55px;
+    /* xl two-column gap inside the About Jackyak section. */
+    --spacing-home-about-cols: 73px;
+    --spacing-home-divider-top: 149px;
+    --spacing-home-discover-top: 119px;
+    /* Discover Nepal copy column and its copy/CTA offsets at xl. */
+    --spacing-discover-copy-top: 114px;
+    --spacing-discover-desc-top: 63px;
+    --spacing-discover-cta-top: 46px;
+    --spacing-home-top-pt: 180px;
+    --spacing-home-top-gap: 77px;
+    --spacing-home-top-pb: 41px;
 }
 
 @utility duration-map {
@@ -319,6 +358,12 @@
 
 @utility pr-map-gutter {
     padding-right: 5%;
+}
+
+@utility w-content-frame {
+    margin-inline: auto;
+    width: calc(100% - 2 * var(--spacing-page-gutter));
+    max-width: var(--container-viewall);
 }
 
 @utility pl-map-label {

@@ -18,6 +18,7 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
             tagline={destination.tagline}
             meta={destination.days}
             href={destination.href}
+            variant="viewAll"
         />
     );
 }

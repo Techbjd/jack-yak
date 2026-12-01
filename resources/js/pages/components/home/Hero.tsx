@@ -1,24 +1,31 @@
 import Header from '@/components/ui/Header';
 import CtaButton from '@/components/ui/CtaButton';
+import CoverImage from '@/components/ui/CoverImage';
 import { Plus } from 'lucide-react';
-import { fontPrimary, ctaIconCircle } from '@/config/theme';
+import { fontPrimary, ctaIconCircle, homeFrame } from '@/config/theme';
 import { IMAGES } from '@/config/images';
-import { discoverNepalCopy, homeHero } from '@/config/home';
+import { homeHero } from '@/config/home';
+import { quizFormCopy } from '@/config/quiz';
+import { lazy, Suspense } from 'react';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
-import QuizModal from '../quiz/QuizModal';
+import { useModalState } from '@/lib/useModalState';
+
+// The quiz dialog is only fetched the first time it is opened, not on
+// page load.
+const QuizModal = lazy(() => import('../quiz/QuizModal'));
 
 export default function Hero() {
-    const [quizOpen, setQuizOpen] = useState(false);
+    const [quizOpen, openQuiz, closeQuiz] = useModalState();
     return (
-        <div className="group sm:bg-brand relative flex w-full flex-col justify-between overflow-x-clip overflow-y-visible bg-white">
+        <div className="group sm:bg-navy xl:min-h-home-hero-h relative flex w-full flex-col justify-between overflow-x-clip overflow-y-visible bg-white">
             {/* Hero Background */}
             <div className="absolute inset-0 z-0 overflow-hidden">
-                <div
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-500 ease-out group-hover:scale-125"
-                    style={{
-                        backgroundImage: `url("${IMAGES.home.heroBg}")`,
-                    }}
+                <CoverImage
+                    src={IMAGES.home.heroBg}
+                    alt=""
+                    eager
+                    className="xl:-mt-dest-badge xl:h-auto xl:w-full xl:object-cover"
+                    wrapperClassName="transition-transform duration-500 ease-out motion-safe:group-hover:scale-125"
                 />
             </div>
 
@@ -31,31 +38,40 @@ export default function Hero() {
             <img
                 src={IMAGES.home.heroSecondary}
                 alt=""
-                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom"
+                width={1440}
+                height={738}
+                fetchPriority="high"
+                className="pointer-events-none absolute inset-x-0 top-full z-10 h-auto w-full -translate-y-1/2 object-contain object-bottom xl:top-[46.875vw] xl:-translate-y-47.5"
             />
 
             {/* Header */}
             <div className="relative z-30 w-full">
-                <Header className="max-w-full" />
+                <Header />
             </div>
 
             {/* Hero Content */}
-            <div className="relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center px-6 pt-12 pb-48 sm:pb-72 md:px-12 lg:px-24 lg:pt-20 lg:pb-96">
-                <div className="grid max-w-4xl grid-cols-1 items-center gap-4 text-center sm:items-start sm:gap-6 sm:text-left md:gap-8">
+            <div className="px-page-gutter xl:max-w-container xl:pt-home-hero-pt relative z-20 mx-auto flex w-full max-w-full flex-1 flex-col justify-center pt-12 pb-48 sm:pb-72 lg:pt-20 lg:pb-96 xl:justify-start xl:pb-0">
+                <div
+                    className={cn(
+                        homeFrame,
+                        'grid grid-cols-1 items-center gap-4 text-center sm:items-start sm:gap-6 sm:text-left md:gap-8 xl:gap-0',
+                    )}
+                >
                     {/* Heading */}
                     <h1
                         className={cn(
                             fontPrimary,
                             'md:text-3xl-4xl lg:text-hero text-xl-2xl font-extrabold sm:text-6xl',
                             'lg:leading-hero leading-tight',
-                            'md:text-cta text-cta-accent tracking-tight sm:text-white',
+                            'tracking-tight sm:text-white',
+                            'xl:max-w-197.25',
                         )}
                     >
                         {homeHero.title}
                     </h1>
 
                     {/* Divider */}
-                    <div className="my-1 hidden h-0 w-8 border-t-4 border-white sm:block sm:w-10 sm:border-t-5" />
+                    <div className="my-1 hidden h-0 w-8 border-t-4 border-white sm:block sm:border-t-5 xl:my-3" />
 
                     {/* Description */}
                     <p
@@ -64,6 +80,7 @@ export default function Hero() {
                             'max-w-content-md hidden sm:block',
                             'lg:text-xl-2xl text-lg font-bold md:text-xl',
                             'leading-snug text-white md:leading-relaxed',
+                            'xl:leading-body-lg xl:max-w-134.5',
                         )}
                     >
                         {homeHero.body}
@@ -71,8 +88,7 @@ export default function Hero() {
 
                     {/* CTA */}
                     <CtaButton
-                        onClick={() => setQuizOpen(true)}
-
+                        onClick={openQuiz}
                         ariaLabel={homeHero.ctaLabel}
                         className={cn(
                             'h-cta-pill-lg mt-2 w-fit px-2 py-2 sm:mt-4',
@@ -81,6 +97,7 @@ export default function Hero() {
                             fontPrimary,
                             'sm:text-md-lg text-xs-sm leading-normal text-white',
                             'shadow-md transition-opacity hover:opacity-95',
+                            'xl:mt-2.5 xl:w-52.25 xl:justify-between xl:px-3',
                         )}
                         icon={
                             <span className={ctaIconCircle}>
@@ -95,11 +112,15 @@ export default function Hero() {
                     </CtaButton>
                 </div>
             </div>
-            <QuizModal
-                open={quizOpen}
-                onClose={() => setQuizOpen(false)}
-                label={discoverNepalCopy.modalLabel}
-            />
+            <Suspense fallback={null}>
+                {quizOpen && (
+                    <QuizModal
+                        open={quizOpen}
+                        onClose={closeQuiz}
+                        label={quizFormCopy.modalLabel}
+                    />
+                )}
+            </Suspense>
         </div>
     );
 }

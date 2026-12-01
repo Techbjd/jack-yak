@@ -28,10 +28,6 @@ export const discoverNepalCopy = {
     imageAltSecondary: 'Himalayan peak at dusk',
 } as const;
 
-export const topDestinationsHeading = "Explore Nepal's Top Destinations";
-
-export const mountainDividerAlt = 'Mountain Image';
-
 export const aboutJackyakInfoBlocks: AboutJackyakInfoBlock[] = [
     {
         title: 'Popular Destinations',

@@ -15,6 +15,7 @@ import { store as quizStore } from '@/routes/quiz';
 export const quizEndpoint = quizStore.url();
 
 export const quizFormCopy = {
+    modalLabel: 'Find your destination',
     successTitle: 'Request received!',
     savedFor: 'We saved it for',
     anonymousLabel: 'you',

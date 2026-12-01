@@ -9,7 +9,12 @@ import AuthPanelHeader from '@/pages/components/login/AuthPanelHeader';
 import { resetPasswordCopy as copy } from '@/config/auth';
 import { pageSeo } from '@/config/seo';
 import { siteRoutes } from '@/config/site';
-import { authButtonCta, authLabel, authLink } from '@/config/theme';
+import {
+    authButtonCta,
+    authLabel,
+    authLink,
+    sectionInner,
+} from '@/config/theme';
 import { cn } from '@/lib/utils';
 
 interface ResetPasswordProps {
@@ -44,7 +49,7 @@ export default function ResetPassword({ token, email }: ResetPasswordProps) {
             background="canvas"
             header={<Header tone="onLight" />}
         >
-            <div className="max-w-container mx-auto w-full px-6 py-10 md:px-12 lg:px-24">
+            <div className={cn(sectionInner, 'py-10')}>
                 <div className="shadow-card max-w-content-md mx-auto grid w-full overflow-hidden rounded-2xl bg-white md:grid-cols-2">
                     <AuthBrandPanel
                         eyebrow="ACCOUNT RECOVERY"

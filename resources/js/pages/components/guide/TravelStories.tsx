@@ -2,7 +2,7 @@ import {
     fontPrimary,
     fontQuote,
     fontQuoteMark,
-    sectionInner,
+    guideFrame,
 } from '@/config/theme';
 import { travelStoriesCopy } from '@/config/guide';
 import { cn } from '@/lib/utils';
@@ -11,10 +11,10 @@ import CarouselDots from '@/components/ui/CarouselDots';
 const TravelStories = () => {
     return (
         <section className="w-full">
-            <div className={cn(sectionInner, 'pb-8 md:pb-12')}>
-                <figure className="rounded-card-sm bg-surface-warm shadow-card md:rounded-image p-3 md:p-10">
-                    <div className="flex items-start gap-3 md:items-center md:gap-8">
-                        <div className="md:max-w-content-sm basis-story-card lg:max-w-story-card flex min-w-0 shrink-0 flex-col gap-1.5 md:w-auto md:basis-auto md:gap-4">
+            <div className={cn(guideFrame, 'pb-8 md:pb-12')}>
+                <figure className="rounded-card-sm bg-surface-warm shadow-card md:rounded-image p-1 md:p-10">
+                    <div className="flex items-start gap-2 md:items-center md:gap-8">
+                        <div className="md:max-w-content-sm md:basis-story-card lg:max-w-story-card flex min-w-0 shrink-0 flex-col gap-1.5 md:w-auto md:basis-auto md:gap-4">
                             <p
                                 className={cn(
                                     fontPrimary,
@@ -26,7 +26,7 @@ const TravelStories = () => {
                             <h2
                                 className={cn(
                                     fontPrimary,
-                                    'text-xs-md text-text-primary md:text-3xl-4xl leading-story-title tracking-card font-bold md:leading-tight md:tracking-wide',
+                                    'text-xs-md text-text-primary md:text-3xl-4xl leading-story-title tracking-card max-w-30 font-bold sm:max-w-none md:leading-tight md:tracking-wide',
                                 )}
                             >
                                 {travelStoriesCopy.title}

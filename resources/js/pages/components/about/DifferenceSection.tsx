@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { aboutBody, aboutSectionTitle, sectionInner } from '@/config/theme';
+import { aboutBody, aboutSectionTitle, contentFrame } from '@/config/theme';
 import { IMAGES } from '@/config/images';
 import { aboutDifferenceCopy, aboutDifferenceParagraphs } from '@/config/about';
 
@@ -7,7 +7,7 @@ export default function DifferenceSection() {
     return (
         <section
             className={cn(
-                sectionInner,
+                contentFrame,
                 'flex flex-col items-center gap-6 py-10 md:gap-10 md:py-16',
             )}
         >

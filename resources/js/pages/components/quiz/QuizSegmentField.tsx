@@ -1,11 +1,19 @@
 import { cn } from '@/lib/utils';
-import { quizLabel, quizOption, quizQuestionRow } from '@/config/theme';
+import {
+    quizLabel,
+    quizOption,
+    quizQuestionRow,
+    formErrorBorder,
+} from '@/config/theme';
+import FieldError from '@/components/forms/FieldError';
 import type { QuizSegmentQuestion } from '@/config/quiz';
 
 interface QuizSegmentFieldProps {
     question: QuizSegmentQuestion;
     value: string | undefined;
     onChange: (value: string) => void;
+    /** Server-side error for `answers.{question.id}`. */
+    error?: string;
     /** Compact density for dialogs (less row padding, fits without scroll). */
     compact?: boolean;
 }
@@ -14,8 +22,11 @@ export default function QuizSegmentField({
     question,
     value,
     onChange,
+    error,
     compact,
 }: QuizSegmentFieldProps) {
+    const resolvedErrorId = `${question.id}-error`;
+
     return (
         <div className={cn(quizQuestionRow, compact && 'flex-1 py-3')}>
             <p id={`quiz-${question.id}-label`} className={quizLabel}>
@@ -24,9 +35,14 @@ export default function QuizSegmentField({
             <div
                 role="radiogroup"
                 aria-labelledby={`quiz-${question.id}-label`}
-                className="border-quiz-line bg-quiz-line grid grid-cols-2 gap-px overflow-hidden rounded-md border sm:grid-cols-4"
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? resolvedErrorId : undefined}
+                className={cn(
+                    'border-quiz-line bg-quiz-line grid grid-cols-2 gap-px overflow-hidden rounded-md border sm:grid-cols-4',
+                    error && formErrorBorder,
+                )}
             >
-                {question.options.map((opt) => (
+                {question.options.map((opt, index) => (
                     <label
                         key={opt}
                         className="group flex min-h-12 cursor-pointer items-center gap-2 bg-white px-3"
@@ -34,6 +50,7 @@ export default function QuizSegmentField({
                         <input
                             type="radio"
                             name={`quiz-${question.id}`}
+                            id={index === 0 ? `quiz-${question.id}` : undefined}
                             value={opt}
                             checked={value === opt}
                             onChange={(e) => onChange(e.target.value)}
@@ -56,6 +73,7 @@ export default function QuizSegmentField({
                     </label>
                 ))}
             </div>
+            {error && <FieldError id={resolvedErrorId}>{error}</FieldError>}
         </div>
     );
 }

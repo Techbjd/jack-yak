@@ -11,22 +11,22 @@ import { pageSeo } from '@/config/seo';
 export default function Destination() {
     return (
         <AppLayout seo={pageSeo.destinations}>
-            <Section>
+            <Section width="full">
                 <DestinationHero />
             </Section>
-            <Section>
+            <Section width="full">
                 <JourneyNepal />
             </Section>
-            <Section>
+            <Section width="full">
                 <PopularDestinations />
             </Section>
-            <Section>
+            <Section width="full">
                 <ImmersivePlan />
             </Section>
-            <Section>
+            <Section width="full">
                 <FeaturedGrid />
             </Section>
-            <Section>
+            <Section width="full">
                 <DiscoverNepal />
             </Section>
         </AppLayout>

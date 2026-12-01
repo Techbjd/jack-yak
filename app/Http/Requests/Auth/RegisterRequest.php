@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\Concerns\ValidatesEmail;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
@@ -10,13 +11,7 @@ use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
+    use ValidatesEmail;
 
     /**
      * Get the validation rules that apply to the request.
@@ -27,7 +22,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'email' => [...$this->emailRules(), 'unique:users,email'],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
             // min:8 is and explicit rule  so declearning it make laravel ignore password::defaults()
             // now the code chages fire the appservice provider to set the default password rules to min:8 and mixedCase

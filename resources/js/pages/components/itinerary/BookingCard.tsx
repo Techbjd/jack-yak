@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { ChevronDown, Medal, MapPin, MessageCircleCheck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -7,8 +7,11 @@ import { itinCard } from '@/config/theme';
 import { trekBooking } from '@/config/itinerary';
 import { siteContact, siteRoutes } from '@/config/site';
 import Stars from '@/components/ui/Stars';
-import CheckAvailability from '../booking/CheckAvailability';
-import GiveReview from '../review/GiveReview';
+
+// The booking and review dialogs are only fetched the first time one of
+// them is opened.
+const CheckAvailability = lazy(() => import('../booking/CheckAvailability'));
+const GiveReview = lazy(() => import('../review/GiveReview'));
 
 const perkIcons = [Medal, MapPin, MessageCircleCheck];
 
@@ -125,14 +128,20 @@ export default function BookingCard() {
                 </a>
             </div>
 
-            <CheckAvailability
-                open={availabilityOpen}
-                onClose={() => setAvailabilityOpen(false)}
-            />
-            <GiveReview
-                open={reviewOpen}
-                onClose={() => setReviewOpen(false)}
-            />
+            <Suspense fallback={null}>
+                {availabilityOpen && (
+                    <CheckAvailability
+                        open={availabilityOpen}
+                        onClose={() => setAvailabilityOpen(false)}
+                    />
+                )}
+                {reviewOpen && (
+                    <GiveReview
+                        open={reviewOpen}
+                        onClose={() => setReviewOpen(false)}
+                    />
+                )}
+            </Suspense>
         </section>
     );
 }

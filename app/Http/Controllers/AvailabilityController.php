@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAvailabilityRequest;
 use App\Models\AvailabilityRequest;
+use App\Support\Flash;
 use Illuminate\Http\RedirectResponse;
 
 class AvailabilityController extends Controller
@@ -18,6 +19,6 @@ class AvailabilityController extends Controller
             'looking_for' => $request->validated('looking_for'),
         ]);
 
-        return back()->with('availabilitySuccess', 'Availability request received. We will confirm by email.');
+        return back()->with(Flash::AVAILABILITY_SUCCESS, 'Availability request received. We will confirm by email.');
     }
 }

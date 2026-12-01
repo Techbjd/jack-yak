@@ -27,7 +27,7 @@ export default function ItineraryGallery() {
     return (
         <section
             aria-label={galleryTiles.sectionLabel}
-            className="flex w-full flex-col gap-2 px-2 md:gap-3"
+            className="flex w-full flex-col gap-2 px-2.5 md:gap-3"
         >
             <div className="relative w-full lg:hidden">
                 <SkeletonImage

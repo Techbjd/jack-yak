@@ -33,10 +33,11 @@ export const siteSeo = {
     locale: 'en_US',
     twitterCard: 'summary_large_image',
     /**
-     * Default social share image (absolute URL). Placeholder: logo file
-     * until a dedicated 1200x630 OG image is provided.
+     * Default social share image (absolute URL; `undefined` when the site
+     * origin is unknown — consumers must skip the tag). Placeholder: logo
+     * file until a dedicated 1200x630 OG image is provided.
      */
-    defaultOgImage: `${siteUrl}${IMAGES.logo.jackYak}`,
+    defaultOgImage: absoluteUrl(IMAGES.logo.jackYak),
     type: 'website',
 } as const;
 
@@ -55,10 +56,10 @@ export interface PageSeo {
 
 function organizationJsonLd(description: string): Record<string, unknown> {
     return {
-        '@context': 'https://jackyak.org',
+        '@context': 'https://schema.org',
         '@type': 'TravelAgency',
         name: siteSeo.siteName,
-        url: siteUrl,
+        url: siteUrl || undefined,
         logo: siteSeo.defaultOgImage,
         description,
     };
@@ -147,15 +148,15 @@ export const pageSeo = {
         noindex: true,
     },
     forgotPassword: {
-        title: 'Forgot Password?',
+        title: pageTitles.forgotPassword,
         description: 'Reset your JackYak account password via email.',
-        path: siteRoutes.login,
+        path: siteRoutes.passwordRequest,
         noindex: true,
     },
     resetPassword: {
-        title: 'Reset Password',
+        title: pageTitles.resetPassword,
         description: 'Set a new password for your JackYak account.',
-        path: siteRoutes.login,
+        path: siteRoutes.passwordUpdate,
         noindex: true,
     },
     register: {

@@ -12,22 +12,22 @@ export default function Guide() {
     return (
         <AppLayout
             seo={pageSeo.guide}
-            background="white"
+            background="canvas"
             header={<Header tone="onLight" />}
         >
-            <Section>
+            <Section width="contained">
                 <WhyExplore />
             </Section>
-            <Section>
+            <Section width="contained">
                 <GuideTopDestinations />
             </Section>
-            <Section>
+            <Section width="contained">
                 <PlanTripSteps />
             </Section>
-            <Section>
+            <Section width="contained">
                 <TravelStories />
             </Section>
-            <Section className="hidden sm:block">
+            <Section width="contained" className="hidden sm:block">
                 <TrustStrip />
             </Section>
         </AppLayout>

@@ -25,10 +25,10 @@ export default function ViewAllHeader() {
                 onClick={goBack}
                 className={cn(
                     fontPrimary,
-                    'text-md-lg text-text-primary tracking-card flex cursor-pointer items-center gap-1 font-bold',
+                    'text-text-primary tracking-card md:text-xl-2xl md:leading-body-lg flex cursor-pointer items-center gap-1 text-base leading-6 font-bold',
                 )}
             >
-                <ArrowLeft className="size-booking-perk shrink-0" />
+                <ArrowLeft className="size-4 shrink-0 md:size-6" />
                 {viewAllHeaderCopy.back}
             </button>
             <h1
@@ -36,7 +36,7 @@ export default function ViewAllHeader() {
                 tabIndex={-1}
                 className={cn(
                     fontPrimary,
-                    'text-md-lg text-text-primary tracking-card text-center font-bold',
+                    'text-text-primary tracking-card text-lg-xl md:text-3xl-4xl md:leading-viewall-title text-center leading-7 font-bold',
                 )}
             >
                 {viewAllHeaderCopy.title}

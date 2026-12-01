@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { trekCta } from '@/config/itinerary';
-import { pageTitles } from '@/config/site';
-import QuizModal from '../quiz/QuizModal';
+import { quizFormCopy } from '@/config/quiz';
+import { useModalState } from '@/lib/useModalState';
+
+// The quiz dialog (Modal + form + panel) is only fetched the first time
+// the CTA opens it, not on page load.
+const QuizModal = lazy(() => import('../quiz/QuizModal'));
 
 export default function TrekCtaBanner() {
-    const [quizOpen, setQuizOpen] = useState(false);
+    const [quizOpen, openQuiz, closeQuiz] = useModalState();
 
     return (
         <section aria-label={trekCta.title} className="hidden w-full sm:block">
@@ -25,17 +29,21 @@ export default function TrekCtaBanner() {
                 </div>
                 <button
                     type="button"
-                    onClick={() => setQuizOpen(true)}
+                    onClick={openQuiz}
                     className="font-inter rounded-card-sm bg-cta shadow-card text-xs-sm sm:text-sm-md cta:h-cta-button cta:text-lg-xl xl:w-cta-button-w h-10 shrink-0 cursor-pointer px-2.5 font-bold whitespace-nowrap text-white uppercase transition-opacity hover:opacity-90 sm:px-3"
                 >
                     {trekCta.button}
                 </button>
             </div>
-            <QuizModal
-                open={quizOpen}
-                onClose={() => setQuizOpen(false)}
-                label={pageTitles.quiz}
-            />
+            <Suspense fallback={null}>
+                {quizOpen && (
+                    <QuizModal
+                        open={quizOpen}
+                        onClose={closeQuiz}
+                        label={quizFormCopy.modalLabel}
+                    />
+                )}
+            </Suspense>
         </section>
     );
 }

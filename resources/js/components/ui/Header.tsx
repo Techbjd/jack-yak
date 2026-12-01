@@ -1,11 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { Heart, Menu, Search, User as UserIcon, X } from 'lucide-react';
+import {
+    Heart,
+    Menu,
+    Search,
+    User as UserIcon,
+    X,
+    type LucideIcon,
+} from 'lucide-react';
 import { fontPrimary } from '@/config/theme';
 import { desktopNav, mobileNav } from '@/config/navigation';
 import { siteBrand, siteRoutes, headerCopy } from '@/config/site';
 import { IMAGES } from '@/config/images';
 import { cn } from '@/lib/utils';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 import type { PageProps } from '@/types';
 
 interface HeaderProps {
@@ -17,13 +25,42 @@ interface HeaderProps {
 const headerIconLinkBase =
     'p-1 transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none';
 
+interface HeaderIconLink {
+    href: string;
+    label: string;
+    Icon: LucideIcon;
+    /** Extra link classes beyond `headerIconLinkBase`. */
+    className?: string;
+    /** Extra icon classes beyond the shared icon size scale. */
+    iconClassName?: string;
+}
+
+const headerIconSizeClasses = 'h-5 w-5 lg:h-6 lg:w-6';
+
 type HeaderTone = NonNullable<HeaderProps['tone']>;
 
-const toneInkClass = (tone: HeaderTone) =>
-    tone === 'onLight' ? 'text-ink' : 'text-white';
-
-const toneRingClass = (tone: HeaderTone) =>
-    tone === 'onLight' ? 'focus-visible:ring-ink' : 'focus-visible:ring-white';
+/**
+ * Per-tone classes. The `md:*` variants are spelled out statically so
+ * Tailwind's scanner sees every class — interpolated `md:${...}` strings
+ * are never compiled into CSS.
+ */
+const toneClasses: Record<
+    HeaderTone,
+    { ink: string; ring: string; mdInk: string; mdRing: string }
+> = {
+    onLight: {
+        ink: 'text-ink',
+        ring: 'focus-visible:ring-ink',
+        mdInk: 'md:text-ink',
+        mdRing: 'md:focus-visible:ring-ink',
+    },
+    onDark: {
+        ink: 'text-white',
+        ring: 'focus-visible:ring-white',
+        mdRing: 'md:focus-visible:ring-white',
+        mdInk: 'md:text-white',
+    },
+};
 
 const Header = ({ tone = 'onDark', mdTone, className }: HeaderProps) => {
     const { auth } = usePage<PageProps>().props;
@@ -31,64 +68,20 @@ const Header = ({ tone = 'onDark', mdTone, className }: HeaderProps) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const mobileMenuRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        if (!isMobileMenuOpen) {
-            return;
-        }
-
-        const panel = mobileMenuRef.current;
-        const previouslyFocused = document.activeElement as HTMLElement | null;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-
-        const getFocusables = () =>
-            panel?.querySelectorAll<HTMLElement>(
-                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-            ) ?? [];
-
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                setIsMobileMenuOpen(false);
-                return;
-            }
-
-            if (e.key !== 'Tab' || !panel) {
-                return;
-            }
-
-            const focusables = getFocusables();
-            if (focusables.length === 0) {
-                e.preventDefault();
-                return;
-            }
-
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        };
-
-        document.addEventListener('keydown', onKey);
-        getFocusables()[0]?.focus();
-
-        return () => {
-            document.removeEventListener('keydown', onKey);
-            document.body.style.overflow = previousOverflow;
-            previouslyFocused?.focus();
-        };
-    }, [isMobileMenuOpen]);
+    useFocusTrap({
+        ref: mobileMenuRef,
+        active: isMobileMenuOpen,
+        onClose: () => setIsMobileMenuOpen(false),
+    });
 
     const onLight = tone === 'onLight';
-    const ink = cn(toneInkClass(tone), mdTone && `md:${toneInkClass(mdTone)}`);
+    const ink = cn(
+        toneClasses[tone].ink,
+        mdTone && toneClasses[mdTone].mdInk,
+    );
     const ring = cn(
-        toneRingClass(tone),
-        mdTone && `md:${toneRingClass(mdTone)}`,
+        toneClasses[tone].ring,
+        mdTone && toneClasses[mdTone].mdRing,
     );
     const logoTone = cn(
         onLight && 'brightness-0',
@@ -98,101 +91,129 @@ const Header = ({ tone = 'onDark', mdTone, className }: HeaderProps) => {
 
     const profileHref = user ? siteRoutes.user : siteRoutes.login;
 
+    const headerIconLinks: HeaderIconLink[] = [
+        {
+            href: profileHref,
+            label: headerCopy.savedLabel,
+            Icon: Heart,
+            className: 'xl:p-0',
+            iconClassName: 'xl:h-8 xl:w-8',
+        },
+        {
+            href: siteRoutes.viewAll,
+            label: headerCopy.searchLabel,
+            Icon: Search,
+            className: 'xl:p-0',
+            iconClassName: 'xl:h-8 xl:w-8',
+        },
+        {
+            href: profileHref,
+            label: user
+                ? headerCopy.profileLabel(user.name)
+                : headerCopy.signInLabel,
+            Icon: UserIcon,
+            className:
+                'relative rounded-full bg-black/30 xl:flex xl:size-12 xl:items-center xl:justify-center xl:bg-surface-cream xl:p-0 xl:text-ink',
+            iconClassName: 'xl:h-6 xl:w-6',
+        },
+    ];
+
     return (
         <>
-            <header
-                className={cn(
-                    'relative z-50 mx-auto flex w-full max-w-container items-center justify-between bg-transparent px-6 pt-6 md:px-12 md:pt-10 lg:px-24',
-                    className,
-                )}
-            >
-                <Link
-                    href={siteRoutes.home}
-                    aria-label={siteBrand.homeLabel}
-                    className="flex shrink-0 items-center justify-center rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+            {/* Top padding lives on the wrapper so the header box equals the
+                content band; the absolutely centred nav then shares the
+                logo/icon axis instead of centring on the padding box. */}
+            <div className="relative z-50 w-full pt-6 md:pt-10">
+                <header
+                    className={cn(
+                        'relative mx-auto flex w-full max-w-container items-center justify-between bg-transparent px-page-gutter min-[1440px]:pr-header-inset-r min-[1440px]:pl-header-inset-l',
+                        className,
+                    )}
                 >
-                    <img
-                        src={IMAGES.logo.jackYak}
-                        alt={siteBrand.logoAlt}
-                        className={cn(
-                            'h-12 w-auto object-contain md:h-16 lg:h-20',
-                            logoTone,
-                        )}
-                    />
-                </Link>
+                    <Link
+                        href={siteRoutes.home}
+                        aria-label={siteBrand.homeLabel}
+                        className="flex shrink-0 items-center justify-center rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <img
+                            src={IMAGES.logo.jackYak}
+                            alt={siteBrand.logoAlt}
+                            className={cn(
+                                'h-12 w-auto object-contain md:h-16 lg:h-20 xl:h-logo',
+                                logoTone,
+                            )}
+                        />
+                    </Link>
 
-                <nav
-                    aria-label="Primary"
-                    className="hidden items-center justify-center md:flex"
-                >
-                    <ul
+                    <nav
+                        aria-label="Primary"
+                        className="hidden items-center justify-center md:flex xl:absolute xl:top-1/2 xl:left-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2"
+                    >
+                        <ul
+                            className={cn(
+                                fontPrimary,
+                                'flex items-center gap-8 text-2xl leading-tight font-semibold lg:gap-12 xl:gap-7.5 xl:leading-body-lg',
+                                ink,
+                            )}
+                        >
+                            {desktopNav.map((item) => (
+                                <li key={item.href}>
+                                    <Link
+                                        href={item.href}
+                                        prefetch
+                                        className="transition-opacity hover:opacity-80"
+                                    >
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    <div
                         className={cn(
-                            fontPrimary,
-                            'flex items-center gap-8 text-2xl leading-tight font-semibold lg:gap-12',
+                            'hidden items-center gap-4 md:flex lg:gap-6 xl:gap-16',
                             ink,
                         )}
                     >
-                        {desktopNav.map((item) => (
-                            <li key={item.href}>
+                        {headerIconLinks.map(
+                            ({ href, label, Icon, className, iconClassName }) => (
                                 <Link
-                                    href={item.href}
-                                    prefetch
-                                    className="transition-opacity hover:opacity-80"
+                                    key={label}
+                                    href={href}
+                                    aria-label={label}
+                                    className={cn(
+                                        headerIconLinkBase,
+                                        className,
+                                        ring,
+                                    )}
                                 >
-                                    {item.label}
+                                    <Icon
+                                        className={cn(
+                                            headerIconSizeClasses,
+                                            iconClassName,
+                                        )}
+                                    />
                                 </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
+                            ),
+                        )}
+                    </div>
 
-                <div
-                    className={cn(
-                        'hidden items-center gap-4 md:flex lg:gap-6',
-                        ink,
-                    )}
-                >
-                    <Link
-                        href={siteRoutes.user}
-                        aria-label={headerCopy.savedLabel}
-                        className={cn(headerIconLinkBase, ring)}
+                    <button
+                        type="button"
+                        aria-label={headerCopy.openMenuLabel}
+                        aria-expanded={isMobileMenuOpen}
+                        className={cn(
+                            'cursor-pointer p-3 transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none md:hidden',
+                            ink,
+                            ring,
+                        )}
+                        onClick={() => setIsMobileMenuOpen(true)}
                     >
-                        <Heart className="h-5 w-5 lg:h-6 lg:w-6" />
-                    </Link>
-                    <Link
-                        href={siteRoutes.viewAll}
-                        aria-label={headerCopy.searchLabel}
-                        className={cn(headerIconLinkBase, ring)}
-                    >
-                        <Search className="h-5 w-5 lg:h-6 lg:w-6" />
-                    </Link>
-                    <Link
-                        href={profileHref}
-                        aria-label={
-                            user
-                                ? headerCopy.profileLabel(user.name)
-                                : headerCopy.signInLabel
-                        }
-                        className={cn(headerIconLinkBase, 'relative', ring, 'rounded-full bg-black/30')}
-                    >
-                        <UserIcon className="h-5 w-5 lg:h-6 lg:w-6" />
-                    </Link>
-                </div>
-
-                <button
-                    type="button"
-                    aria-label={headerCopy.openMenuLabel}
-                    aria-expanded={isMobileMenuOpen}
-                    className={cn(
-                        'cursor-pointer p-3 transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none md:hidden',
-                        ink,
-                        ring,
-                    )}
-                    onClick={() => setIsMobileMenuOpen(true)}
-                >
-                    <Menu className="h-6 w-6" />
-                </button>
-            </header>
+                        <Menu className="h-6 w-6" />
+                    </button>
+                </header>
+            </div>
 
             {isMobileMenuOpen && (
                 <div

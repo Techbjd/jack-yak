@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react';
-import { fontPrimary } from '@/config/theme';
 import { cn } from '@/lib/utils';
 
 interface PaginationProps {
@@ -40,10 +39,9 @@ export default function Pagination({
 }: PaginationProps) {
     const pageButton = (active: boolean) =>
         cn(
-            fontPrimary,
-            'text-xs-sm rounded-immersive h-alt-pill w-pagination-icon flex items-center justify-center font-medium',
+            'font-inter text-base-md rounded-immersive h-viewall-page-h w-viewall-page-w flex items-center justify-center font-medium',
             active
-                ? 'bg-ink text-white'
+                ? 'bg-cta text-white'
                 : 'border-bg-placeholder text-steel shadow-card border bg-white',
         );
 
@@ -57,7 +55,7 @@ export default function Pagination({
     return (
         <nav
             aria-label="Destinations pages"
-            className="flex items-center justify-center gap-1.5"
+            className="gap-viewall-page-gap flex items-center justify-center"
         >
             <button
                 type="button"

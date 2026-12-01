@@ -9,13 +9,18 @@ import {
     YAxis,
 } from 'recharts';
 import { altitudeProfile, type AltitudeStop } from '@/config/itinerary';
+import { metersToFeet } from '@/lib/units';
+import {
+    ChartTooltipShell,
+    RotatedTick,
+    chartCursor,
+    type TickProps,
+} from './charts';
 
 export type AltitudeUnit = 'm' | 'ft';
 
 const MARGIN_TOP = 16;
 const XAXIS_H = 62;
-
-const toFeet = (meters: number): number => Math.round(meters * 3.28084);
 
 const formatValue = (value: number, unit: AltitudeUnit): string =>
     unit === 'm'
@@ -49,29 +54,18 @@ function labelPositions(
     return out;
 }
 
-function PlaceTick({
-    x = 0,
-    y = 0,
-    payload,
-}: {
-    x?: number;
-    y?: number;
-    payload?: { value?: string };
-}): React.JSX.Element {
-    const ly = y + 6;
-    return (
-        <text
-            x={x}
-            y={ly}
-            textAnchor="middle"
-            fontSize={9}
-            transform={`rotate(-45 ${x} ${ly})`}
-            className="fill-ash font-inter"
-        >
-            {payload?.value}
-        </text>
-    );
-}
+const PlaceTick = ({ x, y, payload }: TickProps): React.JSX.Element => (
+    <RotatedTick
+        x={x}
+        y={y}
+        payload={payload}
+        angle={-45}
+        offsetY={6}
+        fontSize={9}
+        textAnchor="middle"
+        className="fill-ash font-inter"
+    />
+);
 
 function AltitudeTooltip({
     active = false,
@@ -87,10 +81,10 @@ function AltitudeTooltip({
         return null;
     }
     return (
-        <div className="font-inter shadow-card bg-bubble rounded-md px-2.5 py-1.5 text-xs leading-5 font-semibold whitespace-nowrap text-white">
+        <ChartTooltipShell>
             <p>{row.place}</p>
             <p>{formatValue(row.value, unit)}</p>
-        </div>
+        </ChartTooltipShell>
     );
 }
 
@@ -148,7 +142,7 @@ export default function AltitudeChart({
         () =>
             stops.map((s) => ({
                 place: s.place,
-                value: unit === 'm' ? s.meters : toFeet(s.meters),
+                value: unit === 'm' ? s.meters : metersToFeet(s.meters),
             })),
         [unit, stops],
     );
@@ -185,10 +179,7 @@ export default function AltitudeChart({
                 <YAxis hide domain={[d0, d1]} />
                 <Tooltip
                     content={<AltitudeTooltip unit={unit} />}
-                    cursor={{
-                        stroke: 'var(--color-chart-line)',
-                        strokeOpacity: 0.3,
-                    }}
+                    cursor={chartCursor}
                 />
                 <Area
                     type="monotone"

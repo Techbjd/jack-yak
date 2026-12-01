@@ -4,7 +4,7 @@ import {
     aboutBody,
     aboutHeading,
     aboutSubhead,
-    sectionInner,
+    contentFrame,
 } from '@/config/theme';
 import { IMAGES } from '@/config/images';
 import {
@@ -18,7 +18,7 @@ export default function JourneyStory() {
     return (
         <section
             className={cn(
-                sectionInner,
+                contentFrame,
                 'flex flex-col gap-6 py-10 md:gap-8 md:py-16',
             )}
         >

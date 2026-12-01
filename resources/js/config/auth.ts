@@ -5,8 +5,15 @@
  * validation flow, and submission only.
  */
 
+import { store as loginStore } from '@/routes/login';
+import { store as registerStore } from '@/routes/register';
+import {
+    email as passwordEmail,
+    update as passwordUpdate,
+} from '@/routes/password';
+
 export const loginCopy = {
-    endpoint: '/login',
+    endpoint: loginStore.url(),
     title: 'Welcome Back',
     subtitle: 'Sign in to discover personalized destinations.',
     emailLabel: 'Email',
@@ -29,7 +36,7 @@ export const loginCopy = {
 } as const;
 
 export const registerCopy = {
-    endpoint: '/register',
+    endpoint: registerStore.url(),
     title: 'Create account',
     subtitle: 'Sign up to save trips, request availability, and leave reviews.',
     nameLabel: 'Name',
@@ -47,7 +54,7 @@ export const registerCopy = {
 } as const;
 
 export const forgotPasswordCopy = {
-    endpoint: '/forgot-password',
+    endpoint: passwordEmail.url(),
     title: 'Forgot Password?',
     subtitle: 'Enter your email and we will send you a reset link.',
     emailLabel: 'Email',
@@ -61,7 +68,7 @@ export const forgotPasswordCopy = {
 } as const;
 
 export const resetPasswordCopy = {
-    endpoint: '/reset-password',
+    endpoint: passwordUpdate.url(),
     title: 'Set a New Password',
     subtitle: 'Choose a strong password to secure your account.',
     passwordLabel: 'New password',

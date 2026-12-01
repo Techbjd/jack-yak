@@ -13,6 +13,7 @@ import {
     authLabel,
     authLink,
     fontPrimary,
+    sectionInner,
 } from '@/config/theme';
 import { cn } from '@/lib/utils';
 import { validateEmail } from '@/lib/form-utils';
@@ -49,7 +50,7 @@ export default function ForgotPassword() {
             background="canvas"
             header={<Header tone="onLight" />}
         >
-            <div className="max-w-container mx-auto w-full px-6 py-10 md:px-12 lg:px-24">
+            <div className={cn(sectionInner, 'py-10')}>
                 <div className="shadow-card max-w-content-md mx-auto grid w-full overflow-hidden rounded-2xl bg-white md:grid-cols-2">
                     <AuthBrandPanel
                         eyebrow="ACCOUNT RECOVERY"

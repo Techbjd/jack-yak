@@ -62,9 +62,11 @@ export default function QuizForm({ compact = false }: { compact?: boolean }) {
                 } else if (bag.email) {
                     firstErrorId = 'quiz-email';
                 } else {
-                    const question = quizSelectQuestions.find(
-                        (q) => bag[`answers.${q.id}`],
-                    );
+                    // Field order in the form: selects first, then segments.
+                    const question = [
+                        ...quizSelectQuestions,
+                        ...quizSegmentQuestions,
+                    ].find((q) => bag[`answers.${q.id}`]);
 
                     if (question) {
                         firstErrorId = `quiz-${question.id}`;
@@ -173,6 +175,7 @@ export default function QuizForm({ compact = false }: { compact?: boolean }) {
                     question={q}
                     value={data.answers[q.id]}
                     onChange={(value) => setAnswer(q.id, value)}
+                    error={getError(q.id)}
                     compact={compact}
                 />
             ))}

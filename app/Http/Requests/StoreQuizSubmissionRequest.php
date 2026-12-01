@@ -2,18 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesEmail;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreQuizSubmissionRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
+    use ValidatesEmail;
 
     /**
      * Get the validation rules that apply to the request.
@@ -22,15 +18,22 @@ class StoreQuizSubmissionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255'],
+            'email' => $this->emailRules(),
             'answers' => ['required', 'array'],
-            'answers.experience' => ['required', 'string', 'max:100'],
-            'answers.companion' => ['required', 'string', 'max:100'],
-            'answers.duration' => ['required', 'string', 'max:100'],
-            'answers.activity' => ['nullable', 'string', 'max:100'],
-            'answers.season' => ['nullable', 'string', 'max:100'],
         ];
+
+        // Every answer key the form submits is required and constrained to
+        // the shared whitelist in config/quiz.php (mirrors the UI options).
+        foreach (config('quiz.answers') as $key => $allowed) {
+            $rules["answers.{$key}"] = [
+                'required',
+                'string',
+                Rule::in($allowed),
+            ];
+        }
+
+        return $rules;
     }
 }

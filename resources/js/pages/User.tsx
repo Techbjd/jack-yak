@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import AppLayout from '@/layouts/AppLayout';
+import Section from '@/components/ui/Section';
 import { pageSeo } from '@/config/seo';
 import UserHero from './components/user/UserHero';
 import ProfileCard from './components/user/ProfileCard';
@@ -28,9 +29,9 @@ export default function User() {
             background="canvas"
             shellClassName="relative"
         >
-            <div className="sm:pb-user-page w-full">
+            <Section width="full" y="sm:pb-user-page">
                 <UserHero />
-            </div>
+            </Section>
             {flash?.success && (
                 <p
                     role="status"
@@ -39,12 +40,16 @@ export default function User() {
                     {flash.success}
                 </p>
             )}
-            <div className="max-w-map relative top-1 z-10 mx-auto flex w-full flex-col gap-6 px-6 pt-12 pb-10 md:gap-10 md:px-12 md:pt-36 md:pb-16">
+            <Section
+                width="full"
+                y="pt-12 pb-10 md:pt-36 md:pb-16"
+                className="max-w-map relative top-1 z-10 mx-auto flex flex-col gap-6 px-6 md:gap-10 md:px-12"
+            >
                 <ProfileCard />
                 <SavedCard />
                 <SettingsCard />
                 <SignOutCard />
-            </div>
+            </Section>
         </AppLayout>
     );
 }

@@ -1,5 +1,5 @@
 import { useAutoRotate } from '@/lib/useAutoRotate';
-import { fontPrimary, imageRoundedLg, sectionInner } from '@/config/theme';
+import { fontPrimary, guideFrame, imageRoundedLg } from '@/config/theme';
 import { cn } from '@/lib/utils';
 import {
     planStepImages,
@@ -19,10 +19,7 @@ const PlanTripSteps = () => {
     return (
         <section className="w-full">
             <div
-                className={cn(
-                    sectionInner,
-                    'ms:gap-8 ms:px-8 flex flex-col gap-4 py-6',
-                )}
+                className={cn(guideFrame, 'ms:gap-8 flex flex-col gap-4 py-6')}
             >
                 <SectionHeading
                     eyebrow={planTripHeader.eyebrow}

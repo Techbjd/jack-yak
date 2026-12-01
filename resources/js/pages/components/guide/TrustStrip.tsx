@@ -1,11 +1,11 @@
-import { fontPrimary, sectionInner } from '@/config/theme';
+import { fontPrimary, guideFrame } from '@/config/theme';
 import { cn } from '@/lib/utils';
 import { trustItems } from '@/config/guide';
 
 const TrustStrip = () => {
     return (
         <section className="w-full">
-            <div className={sectionInner}>
+            <div className={guideFrame}>
                 <div className="border-line-soft grid grid-cols-3 gap-x-4 gap-y-6 border-t py-6 md:grid-cols-6 md:gap-0 md:py-0">
                     {trustItems.map(({ label, image }, i) => (
                         <div

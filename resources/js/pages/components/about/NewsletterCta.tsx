@@ -6,7 +6,7 @@ import {
     aboutCta,
     aboutHeading,
     aboutNote,
-    sectionInner,
+    contentFrame,
 } from '@/config/theme';
 import { aboutNewsletter, newsletterEndpoint } from '@/config/about';
 
@@ -48,7 +48,7 @@ export default function NewsletterCta() {
     return (
         <section
             className={cn(
-                sectionInner,
+                contentFrame,
                 'flex flex-col items-center gap-3 pt-10 pb-0 text-center md:gap-5 md:pt-16',
             )}
         >

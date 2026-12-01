@@ -6,7 +6,7 @@ export interface NavItem {
 }
 
 export const desktopNav: NavItem[] = [
-    { label: 'Destination', href: siteRoutes.destinations },
+    { label: 'Destinations', href: siteRoutes.destinations },
     { label: 'Guides', href: siteRoutes.guide },
     { label: 'About', href: siteRoutes.about },
 ] as const;
@@ -16,7 +16,7 @@ export const mobileNav: NavItem[] = [
     { label: 'Destinations', href: siteRoutes.destinations },
     { label: 'Guides', href: siteRoutes.guide },
     { label: 'About', href: siteRoutes.about },
-    { label: 'Favorities', href: siteRoutes.quiz },
+    { label: 'Favorites', href: siteRoutes.quiz },
     { label: 'Search', href: siteRoutes.viewAll },
     { label: 'Profile', href: siteRoutes.user },
 ] as const;

@@ -1,5 +1,5 @@
 import { MoveRight } from 'lucide-react';
-import { fontPrimary, sectionInner } from '@/config/theme';
+import { fontPrimary, guideFrame } from '@/config/theme';
 import { cn } from '@/lib/utils';
 import { exploreCards, whyExploreHeader } from '@/config/guide';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -9,7 +9,7 @@ const WhyExplore = () => {
         <section className="w-full">
             <div
                 className={cn(
-                    sectionInner,
+                    guideFrame,
                     'flex flex-col gap-6 pt-6 md:gap-10 md:pt-10',
                 )}
             >

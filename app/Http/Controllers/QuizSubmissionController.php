@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreQuizSubmissionRequest;
 use App\Models\QuizSubmission;
+use App\Support\Flash;
 use Illuminate\Http\RedirectResponse;
 
 class QuizSubmissionController extends Controller
@@ -19,6 +20,6 @@ class QuizSubmissionController extends Controller
             'answers' => $validated['answers'],
         ]);
 
-        return back()->with('quizSuccess', 'We will send your personalized recommendations to your email.');
+        return back()->with(Flash::QUIZ_SUCCESS, 'We will send your personalized recommendations to your email.');
     }
 }

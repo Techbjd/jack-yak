@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Flash;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -15,16 +16,6 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
-
-    /**
-     * Determines the current asset version.
-     *
-     * @see https://inertiajs.com/asset-versioning
-     */
-    public function version(Request $request): ?string
-    {
-        return parent::version($request);
-    }
 
     /**
      * Define the props that are shared by default.
@@ -41,12 +32,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user()?->only('id', 'name', 'email', 'avatar'),
             ],
-            'flash' => [
-                'success' => fn () => $request->session()->get('success'),
-                'availabilitySuccess' => fn () => $request->session()->get('availabilitySuccess'),
-                'reviewSuccess' => fn () => $request->session()->get('reviewSuccess'),
-                'quizSuccess' => fn () => $request->session()->get('quizSuccess'),
-            ],
+            'flash' => Flash::shared($request->session()),
         ];
     }
 }

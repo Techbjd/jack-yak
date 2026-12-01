@@ -11,10 +11,44 @@ export const destCardTitle =
 
 export const pageShell = 'mx-auto flex w-full max-w-full flex-col items-center';
 
-export const sectionPadding = 'py-5 md:py-0';
+/**
+ * Shared 1440px design frame.
+ *
+ * Design canvases use a 1440px artboard with ~74px side gutters (1292px of
+ * content). Real screens are wider, so the frame stays centred and capped at
+ * 1440 while the gutter scales fluidly down to the site's 24px mobile gutter.
+ * Use these tokens for every new page instead of adding one-off px values.
+ */
+export const designFrame = 'mx-auto w-full max-w-container';
+export const pageGutter = 'px-page-gutter';
+export const designCanvas = `${designFrame} ${pageGutter}`;
 
-export const sectionContainer =
-    'mx-auto flex max-w-container flex-col gap-16 px-6 md:gap-24 md:px-12 lg:px-24';
+/** View All sits on the shared canvas, with its cards on a 1238px inner frame. */
+export const viewAllPage = `w-full bg-canvas ${designCanvas}`;
+export const viewAllFrame = 'mx-auto flex w-full max-w-viewall flex-col';
+
+/**
+ * Guide follows the same 1238px inner frame as View All so its section
+ * headings, cards, and trust strip all share one left edge.
+ */
+export const guidePage = `w-full ${designCanvas}`;
+export const guideFrame = 'mx-auto w-full max-w-viewall';
+
+/**
+ * Home uses the same 1238px inner frame as Guide/View All. The header, hero,
+ * About, Discover, and Top Destinations content all share this left edge at
+ * 1440, matching the Figma x≈101 positions.
+ */
+export const homeFrame = 'mx-auto w-full max-w-viewall';
+
+/**
+ * Narrow 1238px frame for a section that supplies its own page gutter.
+ * At 1440 the content sits at x=101; wider screens stay centred, and below
+ * 1440 the gutters fall back to the shared fluid page gutter.
+ */
+export const contentFrame = 'w-content-frame';
+
+export const sectionPadding = 'py-5 md:py-0';
 
 export const sectionPadX = 'px-6 md:px-12 lg:px-24';
 
@@ -183,15 +217,16 @@ export const modalTitle =
 
 export const modalDivider = 'border-hairline mt-6 border-t';
 
+// Quiz and modal selects intentionally share styling; one pair defines it and
+// the other aliases it so per-surface names survive a future divergence.
 export const quizSelectTrigger = 'cursor-pointer appearance-none pr-10';
 
 export const quizSelectChevron =
     'text-mist pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2';
 
-export const modalSelectTrigger = 'cursor-pointer appearance-none pr-10';
+export const modalSelectTrigger = quizSelectTrigger;
 
-export const modalSelectChevron =
-    'text-mist pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2';
+export const modalSelectChevron = quizSelectChevron;
 
 export const modalSubtitle =
     'font-manrope text-md-lg leading-relaxed font-medium text-ink';
@@ -216,8 +251,7 @@ export const modalPrimary =
 export const modalGhost =
     'font-manrope flex h-modal-button w-36 items-center justify-center rounded-lg border border-black bg-white text-base-md font-bold text-pine transition-opacity hover:opacity-80';
 
-export const itinPage =
-    'font-manrope mx-auto flex w-full max-w-full flex-col bg-canvas px-2.5 pb-10 md:max-w-container md:px-12 md:pb-16 lg:px-24';
+export const itinPage = `font-manrope flex w-full flex-col bg-canvas ${designCanvas} pb-10 md:pb-16`;
 
 export const itinRailOrange =
     'w-1 shrink-0 self-stretch rounded-full bg-cta-accent md:w-1.5';
@@ -253,10 +287,10 @@ export const itinDayLabel =
     'font-inter text-sm-md leading-5 font-bold text-cta-accent xs2:text-md-lg xs2:leading-itinerary-22 md:text-cta';
 
 export const itinDayPlace =
-    'font-inter line-clamp-2 text-sm-md leading-5 font-bold tracking-cardwarp-break-word text-ink xs2:text-md-lg xs2:leading-itinerary-22 md:text-xl-2xl md:leading-itinerary-33';
+    'font-inter line-clamp-2 text-sm-md leading-5 font-bold tracking-card break-word text-ink xs2:text-md-lg xs2:leading-itinerary-22 md:text-xl-2xl md:leading-itinerary-33';
 
 export const itinDaySub =
-    'font-inter line-clamp-2 text-2xs leading-4 font-boldwarp-break-word text-ink xs2:text-xs-md md:text-md-lg md:leading-itinerary-22';
+    'font-inter line-clamp-2 text-2xs leading-4 font-bold break-word text-ink xs2:text-xs-md md:text-md-lg md:leading-itinerary-22';
 
 export const itinUnitPillBase =
     'font-inter text-xs-md text-slate-text md:text-slate-mute flex items-center justify-center rounded-full border uppercase md:h-8';

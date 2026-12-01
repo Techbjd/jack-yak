@@ -10,7 +10,7 @@ import {
     Waves,
     type LucideIcon,
 } from 'lucide-react';
-import { fontPrimary } from '@/config/theme';
+import { contentFrame, fontPrimary } from '@/config/theme';
 import CoverImage from '@/components/ui/CoverImage';
 import CardGridSkeleton from '@/components/ui/skeletons/CardGridSkeleton';
 import {
@@ -80,7 +80,10 @@ export default function FeaturedGrid({
     if (loading) {
         return (
             <section
-                className="flex w-full flex-col gap-6 px-4 py-8 md:gap-8 md:px-12 md:py-12 lg:px-24"
+                className={cn(
+                    contentFrame,
+                    'flex flex-col gap-6 py-8 md:gap-8 md:py-12',
+                )}
                 aria-busy="true"
                 aria-label="Loading featured destinations"
             >
@@ -98,7 +101,12 @@ export default function FeaturedGrid({
     }
 
     return (
-        <section className="flex w-full flex-col gap-6 px-4 py-8 md:gap-8 md:px-12 md:py-12 lg:px-24">
+        <section
+            className={cn(
+                contentFrame,
+                'flex flex-col gap-6 py-8 md:gap-8 md:py-12',
+            )}
+        >
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <SectionHeading
                     eyebrow={featuredHeader.eyebrow}

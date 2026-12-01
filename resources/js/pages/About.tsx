@@ -9,16 +9,16 @@ import { pageSeo } from '@/config/seo';
 export default function About() {
     return (
         <AppLayout seo={pageSeo.about} background="canvas">
-            <Section>
+            <Section width="full">
                 <AboutHero />
             </Section>
-            <Section>
+            <Section width="full">
                 <DifferenceSection />
             </Section>
-            <Section>
+            <Section width="full">
                 <JourneyStory />
             </Section>
-            <Section>
+            <Section width="full">
                 <NewsletterCta />
             </Section>
         </AppLayout>

@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\Concerns\ValidatesEmail;
+use App\Support\Throttle;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\RateLimiter;
@@ -11,11 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 class ForgotPasswordRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-
-    }
+    use ValidatesEmail;
 
     /**
      * Get the validation rules that apply to the request.
@@ -25,7 +23,7 @@ class ForgotPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email'],
+            'email' => $this->emailRules(),
         ];
     }
 
@@ -36,7 +34,7 @@ class ForgotPasswordRequest extends FormRequest
 
             if (RateLimiter::tooManyAttempts($key, 6)) {
                 throw ValidationException::withMessages([
-                    'email' => 'Too many reset attempts. Try again in '.RateLimiter::availableIn($key).' seconds.',
+                    'email' => Throttle::message(RateLimiter::availableIn($key), 'reset attempts'),
                 ]);
 
             }

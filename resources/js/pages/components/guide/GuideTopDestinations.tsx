@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { guideTopDestinations, viewAllPageHref } from '@/config/destination';
 import { guideTopHeader } from '@/config/guide';
 import { cn } from '@/lib/utils';
-import { sectionInner } from '@/config/theme';
+import { guideFrame } from '@/config/theme';
 import CarouselDots from '@/components/ui/CarouselDots';
 import ViewAllLink from '@/components/ui/ViewAllLink';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -102,10 +102,7 @@ const GuideTopDestinations = () => {
     return (
         <section className="w-full">
             <div
-                className={cn(
-                    sectionInner,
-                    'flex flex-col gap-4 py-6 md:gap-8',
-                )}
+                className={cn(guideFrame, 'flex flex-col gap-4 py-6 md:gap-8')}
             >
                 <div className="flex items-end justify-between gap-4">
                     <SectionHeading
@@ -119,7 +116,7 @@ const GuideTopDestinations = () => {
                     </ViewAllLink>
                 </div>
 
-                <div className="relative -mx-6 md:-mx-12 lg:hidden">
+                <div className="-mx-page-gutter relative lg:hidden">
                     <div
                         ref={carouselRef}
                         role="region"
@@ -128,9 +125,9 @@ const GuideTopDestinations = () => {
                         tabIndex={0}
                         onScroll={handleTrackScroll}
                         onKeyDown={handleTrackKeyDown}
-                        className="no-scrollbar focus-visible:ring-ink scroll-px-6 overflow-x-auto scroll-smooth focus-visible:ring-2 focus-visible:outline-none md:scroll-px-12"
+                        className="no-scrollbar focus-visible:ring-ink scroll-px-page-gutter overflow-x-auto scroll-smooth focus-visible:ring-2 focus-visible:outline-none"
                     >
-                        <div className="flex w-full min-w-max snap-x snap-mandatory gap-2 px-6 md:gap-4 md:px-12">
+                        <div className="px-page-gutter flex w-full min-w-max snap-x snap-mandatory gap-2 md:gap-4">
                             {guideTopDestinations.map((dest, i) => (
                                 <GuideTopCard
                                     key={`${dest.name}-${i}`}

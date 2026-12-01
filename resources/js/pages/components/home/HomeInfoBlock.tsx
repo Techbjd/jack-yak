@@ -17,7 +17,7 @@ export default function HomeInfoBlock({
     return (
         <div
             className={cn(
-                'max-w-content-md flex flex-col gap-4',
+                'max-w-content-md flex flex-col gap-4 md:gap-9',
                 align === 'center' ? 'text-center' : 'text-left',
             )}
         >

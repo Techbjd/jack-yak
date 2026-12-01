@@ -44,7 +44,7 @@ export default function ItineraryDayList() {
                     <div
                         key={left.day}
                         role="listitem"
-                        className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-6"
+                        className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-8"
                     >
                         <div className="min-w-0 py-3">
                             <ItineraryDayCard day={left} />

@@ -25,6 +25,8 @@ interface DestinationCardProps {
     /** Replaces the article class (e.g. guide carousel sizing). */
     className?: string;
     eager?: boolean;
+    /** `viewAll` tightens the desktop panel to the 1440px design. */
+    variant?: 'default' | 'viewAll';
 }
 
 /**
@@ -42,7 +44,10 @@ export default function DestinationCard({
     href,
     className,
     eager = false,
+    variant = 'default',
 }: DestinationCardProps) {
+    const isViewAll = variant === 'viewAll';
+
     return (
         <article className={className ?? destCard}>
             <div className={destCardImage}>
@@ -64,10 +69,27 @@ export default function DestinationCard({
                 </span>
             </div>
 
-            <div className={destCardPanel}>
+            <div
+                className={cn(
+                    destCardPanel,
+                    isViewAll && 'md:self-start md:pb-3',
+                )}
+            >
                 <h3 className={cn(destCardName)}>{name}</h3>
-                <p className={cn(destCardTagline)}>{tagline}</p>
-                <div className={destCardMetaRow}>
+                <p
+                    className={cn(
+                        destCardTagline,
+                        isViewAll && 'md:mt-1',
+                    )}
+                >
+                    {tagline}
+                </p>
+                <div
+                    className={cn(
+                        destCardMetaRow,
+                        isViewAll && 'md:mt-3',
+                    )}
+                >
                     <Clock
                         className="text-ink size-2.5 shrink-0 md:size-social-icon"
                         strokeWidth={2}

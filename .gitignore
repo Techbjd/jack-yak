@@ -40,6 +40,8 @@ skill.md
 **/skills/**/*.md
 **/skill/*.md
 **/skill/**/*.md
+# Local-only 1440 design-frame skill (Figma canvas + page parity notes)
+/.agents/skills/jackyak-design/
 compose.yaml
 compose.yml
 docker-compose.yaml

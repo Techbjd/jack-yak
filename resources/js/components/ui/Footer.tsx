@@ -32,7 +32,7 @@ const SocialIcon: React.FC<SocialIconProps> = ({
 
 const Footer: React.FC = () => {
     return (
-        <footer className="bg-brand w-full text-white">
+        <footer className="bg-navy w-full text-white">
             <div className="mb-2 w-full overflow-hidden">
                 <div className="flex aspect-144/47 w-full items-center justify-center bg-white select-none">
                     <img
@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
                     />
                 </div>
             </div>
-            <div className={cn(sectionInner, 'md:px-16')}>
+            <div className={cn(sectionInner, 'md:px-16 xl:pt-footer-inner-top xl:pb-2')}>
                 <div className="flex flex-col gap-8 md:hidden">
                     <div className="flex flex-col gap-4">
                         <div className="h-logo w-logo-w flex items-center justify-center">
@@ -101,7 +101,7 @@ const Footer: React.FC = () => {
 
                 <div className="hidden flex-col gap-10 md:flex lg:flex-row  md:justify-between md:gap-8">
                     <div className="max-w-content-sm flex flex-col gap-4">
-                        <div className="flex h-20 w-20 items-center justify-center">
+                        <div className="flex h-20 w-20 items-center justify-center xl:h-logo xl:w-logo-w">
                             <img
                                 src={IMAGES.logo.jackYak}
                                 alt={siteBrand.logoAlt}
@@ -158,7 +158,7 @@ const Footer: React.FC = () => {
                     </nav>
                 </div>
 
-                <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/10 pt-6 pb-2 md:mt-16 md:grid md:grid-cols-3">
+                <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/10 pt-6 pb-2 md:mt-16 md:grid md:grid-cols-3 xl:mt-0">
                     <div className="hidden md:block" />
 
                     <p

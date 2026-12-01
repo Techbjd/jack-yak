@@ -16,11 +16,7 @@ export default function UserHero() {
                 className="to-canvas top-user-hero absolute inset-x-0 hidden h-24 bg-linear-to-b from-transparent md:block"
             />
             <div className="relative w-full">
-                <Header
-                    tone="onLight"
-                    mdTone="onDark"
-                    className="md:max-w-full"
-                />
+                <Header tone="onLight" mdTone="onDark" />
             </div>
         </div>
     );
